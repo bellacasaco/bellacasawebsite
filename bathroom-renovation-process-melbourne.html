@@ -143,8 +143,33 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('tel:') === 0) gtag('event', 'click_to_call', { event_category: 'contact', event_label: h.slice(4) });
     else if (h.indexOf('mailto:') === 0) gtag('event', 'click_email', { event_category: 'contact' });
+    else if (h.indexOf('sms:') === 0) gtag('event', 'click_text', { event_category: 'contact' });
     else if (/share\.google|google\.com\/(maps|search)/.test(h)) gtag('event', 'click_google_profile', { event_category: 'reviews' });
   }, true);
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1425432656378830');
+fbq('track','PageView');
+</script>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), a = {}, n = 0;
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = q.get(k); if (v) { a[k] = v.slice(0, 100); n++; } });
+    if (q.get('fbclid')) { a.meta_click = 'yes'; n++; }
+    if (n) sessionStorage.setItem('bc_attr', JSON.stringify(a));
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var l = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!l || typeof fbq !== 'function') return;
+    var h = l.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) fbq('track', 'Contact', { method: 'call' });
+    else if (h.indexOf('sms:') === 0) fbq('track', 'Contact', { method: 'text' });
+    else if (h.indexOf('mailto:') === 0) fbq('track', 'Contact', { method: 'email' });
+  }, true);
+})();
 </script>
 </head>
 <body class="bg-cream text-ink font-sans antialiased">
@@ -153,7 +178,7 @@
 
 <div id="cookie-notice" class="fixed left-0 right-0 bottom-20 lg:bottom-0 z-[70] bg-charcoal text-cream text-sm">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
-    <p class="text-cream/80">This site uses cookies to understand visits and improve your experience. See our <a href="/privacy.html" class="underline hover:text-gold">Privacy Policy</a>.</p>
+    <p class="text-cream/80">This site uses cookies to understand visits, measure our advertising and improve your experience. See our <a href="/privacy.html" class="underline hover:text-gold">Privacy Policy</a>.</p>
     <button id="cookie-notice-dismiss" class="focus-ring shrink-0 border border-cream/30 px-4 py-1.5 text-xs tracking-wide hover:border-gold hover:text-gold transition-colors">Got it</button>
   </div>
 </div>

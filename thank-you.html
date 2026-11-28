@@ -72,14 +72,56 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('tel:') === 0) gtag('event', 'click_to_call', { event_category: 'contact', event_label: h.slice(4) });
     else if (h.indexOf('mailto:') === 0) gtag('event', 'click_email', { event_category: 'contact' });
+    else if (h.indexOf('sms:') === 0) gtag('event', 'click_text', { event_category: 'contact' });
     else if (/share\.google|google\.com\/(maps|search)/.test(h)) gtag('event', 'click_google_profile', { event_category: 'reviews' });
   }, true);
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1425432656378830');
+fbq('track','PageView');
+</script>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), a = {}, n = 0;
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = q.get(k); if (v) { a[k] = v.slice(0, 100); n++; } });
+    if (q.get('fbclid')) { a.meta_click = 'yes'; n++; }
+    if (n) sessionStorage.setItem('bc_attr', JSON.stringify(a));
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var l = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!l || typeof fbq !== 'function') return;
+    var h = l.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) fbq('track', 'Contact', { method: 'call' });
+    else if (h.indexOf('sms:') === 0) fbq('track', 'Contact', { method: 'text' });
+    else if (h.indexOf('mailto:') === 0) fbq('track', 'Contact', { method: 'email' });
+  }, true);
+})();
 </script>
 </head>
 <body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:bg-ink focus:text-cream focus:px-4 focus:py-2 focus:text-sm">Skip to main content</a>
 
 
+<div id="cookie-notice" class="fixed left-0 right-0 bottom-0 z-[70] bg-charcoal text-cream text-sm">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-cream/80">This site uses cookies to understand visits, measure our advertising and improve your experience. See our <a href="/privacy.html" class="underline hover:text-gold">Privacy Policy</a>.</p>
+    <button id="cookie-notice-dismiss" class="focus-ring shrink-0 border border-cream/30 px-4 py-1.5 text-xs tracking-wide hover:border-gold hover:text-gold transition-colors">Got it</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var notice = document.getElementById('cookie-notice');
+    if (!notice) return;
+    try { if (localStorage.getItem('cookieNoticeDismissed') === '1') { notice.remove(); return; } } catch (e) {}
+    document.getElementById('cookie-notice-dismiss').addEventListener('click', function () {
+      try { localStorage.setItem('cookieNoticeDismissed', '1'); } catch (e) {}
+      notice.remove();
+    });
+  })();
+</script>
 <header class="border-b border-ink/10">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between py-3">
     <a href="/" class="focus-ring inline-block leading-none">
@@ -89,11 +131,61 @@
   </div>
 </header>
 
-<main id="main" class="feature-wall text-parchment flex-1 flex items-center">
-  <div class="max-w-xl mx-auto px-6 lg:px-10 py-24 text-center">
-    <span class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brass text-brass text-2xl mb-6">&#10003;</span>
-    <h1 class="font-serif font-light text-4xl sm:text-5xl leading-tight mb-4">Thanks, that's <span class="italic text-brass">in.</span></h1>
-    <p class="text-lg leading-relaxed text-parchment/70 max-w-md mx-auto">We've received your details and will be in touch to arrange your consultation and fixed-price quote.</p>
+<main id="main" class="feature-wall text-parchment flex-1">
+  <div class="max-w-2xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
+    <div class="text-center">
+      <span class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brass text-brass text-2xl mb-6">&#10003;</span>
+      <h1 class="font-serif font-light text-4xl sm:text-5xl leading-tight mb-4"><span id="ty-hello">Thanks, that's</span> <span class="italic text-brass">in.</span></h1>
+      <p class="text-lg leading-relaxed text-parchment/70 max-w-md mx-auto">We've got your details. Here's what happens next.</p>
+    </div>
+
+    <ol class="mt-12 space-y-8">
+      <li class="flex gap-5">
+        <span class="shrink-0 w-9 h-9 rounded-full border border-brass/60 text-brass flex items-center justify-center font-mono text-sm">1</span>
+        <div>
+          <h2 class="font-serif text-xl">We call you</h2>
+          <p id="ty-call" class="mt-1 text-parchment/70 leading-relaxed">We call you as soon as we can, and always within 1 day.</p>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="shrink-0 w-9 h-9 rounded-full border border-brass/60 text-brass flex items-center justify-center font-mono text-sm">2</span>
+        <div>
+          <h2 class="font-serif text-xl">Send us 3 or 4 photos</h2>
+          <p class="mt-1 text-parchment/70 leading-relaxed">Text them to 0451 671 500, or email them to info@bellacasaco.com.au. It is the fastest way to get your price range.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="sms:+61451671500" class="focus-ring inline-block bg-brass text-espresso px-6 py-3 text-sm tracking-wide hover:bg-parchment transition-colors duration-300">Text photos</a>
+            <a href="mailto:info@bellacasaco.com.au?subject=Photos%20of%20my%20bathroom" class="focus-ring inline-block border border-parchment/40 px-6 py-3 text-sm tracking-wide hover:border-brass hover:text-brass transition-colors">Email photos</a>
+            <a href="tel:+61451671500" class="focus-ring inline-block border border-parchment/40 px-6 py-3 text-sm tracking-wide hover:border-brass hover:text-brass transition-colors">Call us</a>
+          </div>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="shrink-0 w-9 h-9 rounded-full border border-brass/60 text-brass flex items-center justify-center font-mono text-sm">3</span>
+        <div>
+          <h2 class="font-serif text-xl">You get an indicative price range</h2>
+          <p class="mt-1 text-parchment/70 leading-relaxed">We reply with an indicative price range. It is free, with no obligation.</p>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="shrink-0 w-9 h-9 rounded-full border border-brass/60 text-brass flex items-center justify-center font-mono text-sm">4</span>
+        <div>
+          <h2 class="font-serif text-xl">A free visit, then your fixed price</h2>
+          <p class="mt-1 text-parchment/70 leading-relaxed">If it suits, we book a free visit to measure up and confirm your fixed price.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="mt-12 border border-parchment/15 p-6">
+      <span class="block font-mono text-[10px] tracking-[0.15em] text-brass mb-4">WHAT TO PHOTOGRAPH</span>
+      <ul class="space-y-2 text-parchment/80 leading-relaxed">
+        <li class="flex gap-3"><span class="text-brass">&#9670;</span><span>A wide shot from the doorway</span></li>
+        <li class="flex gap-3"><span class="text-brass">&#9670;</span><span>The shower or bath area</span></li>
+        <li class="flex gap-3"><span class="text-brass">&#9670;</span><span>The vanity and toilet wall</span></li>
+        <li class="flex gap-3"><span class="text-brass">&#9670;</span><span>Anything that bothers you (leaks, cracks, old tiles)</span></li>
+      </ul>
+      <p class="mt-4 text-sm text-parchment/60">Photos only: there is no need to measure anything.</p>
+    </div>
+
     <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
       <a href="/" class="focus-ring inline-block bg-brass text-espresso px-8 py-4 text-sm tracking-wide hover:bg-parchment transition-colors duration-300">Back to Home</a>
       <a href="/portfolio.html" class="focus-ring inline-block text-sm tracking-wide border-b border-parchment/40 pb-1 hover:border-brass hover:text-brass transition-colors">View Our Work</a>
@@ -149,6 +241,23 @@
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var d = null;
+    try { var raw = sessionStorage.getItem('bc_lead') || localStorage.getItem('bc_lead'); if (raw) d = JSON.parse(raw); } catch (e) {}
+    if (d && d.t && Date.now() - d.t > 1800000) d = null;
+    var g = d && d.g ? d.g : '';
+    if (d && d.n) { var h = document.getElementById('ty-hello'); if (h) h.textContent = 'Thanks ' + d.n + ", that's"; }
+    if (g === 'LATER') { var c = document.getElementById('ty-call'); if (c) c.textContent = "We'll be in touch by phone or email, usually within a day or two. There's no rush."; }
+    var fired = false;
+    try { fired = sessionStorage.getItem('bc_lead_fired') === '1'; } catch (e) {}
+    if (!fired) {
+      try { sessionStorage.setItem('bc_lead_fired', '1'); } catch (e) {}
+      try { if (typeof fbq === 'function') { if (g === 'LATER') fbq('trackCustom', 'LaterLead'); else fbq('track', 'Lead'); } } catch (e) {}
+    }
+    try { sessionStorage.removeItem('bc_lead'); localStorage.removeItem('bc_lead'); } catch (e) {}
+  })();</script>
 
 </body>
 </html>

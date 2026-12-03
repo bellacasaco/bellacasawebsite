@@ -127,6 +127,48 @@
   .bc-quiz summary::-webkit-details-marker { display: none; }
   .bc-quiz details[open] > summary .quiz-plus { transform: rotate(45deg); }
   .bc-quiz .quiz-plus { display: inline-block; transition: transform .3s ease; }
+  .lp-narrow { display: none; }
+  @media (max-width: 767px) {
+    :root { scroll-padding-top: 70px; }
+    body.bc-lp > header > div { padding-block: 8px; }
+    body.bc-lp > header > div > a:first-child { height: 44px; }
+    body.bc-lp > header > div > a:first-child img { height: 76px; margin-top: -5px; }
+    body.bc-lp main#main { padding-top: 61px; }
+    body.bc-lp .lp-hero { padding-top: 12px; }
+    body.bc-lp .lp-grid { row-gap: 14px; }
+    body.bc-lp .lp-grid .order-3 { margin-top: 20px; }
+    body.bc-lp .lp-eyebrow { margin-bottom: 8px; }
+    body.bc-lp .lp-title { font-size: 1.75rem; line-height: 1.12; }
+    body.bc-lp .lp-title > span { display: block; }
+    body.bc-lp .lp-lead { margin-top: 8px; font-size: 0.95rem; line-height: 1.45; }
+    body.bc-lp .lp-wide { display: none; }
+    body.bc-lp .lp-narrow { display: block; }
+    body.bc-lp #quiz { padding: 14px 14px 16px; scroll-margin-top: 0; }
+    body.bc-lp #quiz-ui > div:first-child { margin-bottom: 8px; }
+    body.bc-lp #quiz-ui > div:last-child { margin-bottom: 14px; }
+    body.bc-lp #quiz [data-quiz-title] { font-size: 1.3rem; line-height: 1.3; }
+    body.bc-lp #quiz [data-quiz-title].mb-5 { margin-bottom: 12px; }
+    body.bc-lp #quiz .quiz-step > .grid { gap: 8px; }
+    body.bc-lp #quiz .quiz-choice { min-height: 48px; padding: 10px 14px; font-size: 0.95rem; }
+    body.bc-lp #cookie-notice > div { gap: 10px; padding: 6px 14px; }
+    body.bc-lp #cookie-notice p { font-size: 11px; line-height: 1.35; }
+    body.bc-lp #cookie-notice-dismiss { position: relative; min-height: 34px; padding: 4px 12px; }
+    body.bc-lp #cookie-notice-dismiss::after { content: ""; position: absolute; inset: -7px -6px; }
+  }
+  @media (max-width: 359px) {
+    body.bc-lp .lp-call { font-size: 12px; }
+  }
+  @media (max-width: 767px) and (max-height: 620px) {
+    body.bc-lp .lp-eyebrow { display: none; }
+    body.bc-lp .lp-hero { padding-top: 8px; }
+    body.bc-lp .lp-grid { row-gap: 10px; }
+    body.bc-lp #quiz { padding-top: 10px; }
+    body.bc-lp #quiz-ui > div:first-child { margin-bottom: 6px; }
+    body.bc-lp #quiz-ui > div:last-child { margin-bottom: 10px; }
+    body.bc-lp #quiz [data-quiz-title].mb-5 { margin-bottom: 8px; }
+    body.bc-lp #quiz .quiz-step > .grid { gap: 7px; }
+    body.bc-lp #quiz .quiz-choice { min-height: 44px; padding-block: 8px; }
+  }
 </style>
 <link rel="stylesheet" href="/assets/css/site.css">
 <!-- Google tag (gtag.js) -->
@@ -172,7 +214,7 @@ fbq('track','PageView');
 })();
 </script>
 </head>
-<body class="bg-cream text-ink font-sans antialiased">
+<body class="bc-lp bg-cream text-ink font-sans antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:bg-ink focus:text-cream focus:px-4 focus:py-2 focus:text-sm">Skip to main content</a>
 <div id="cookie-notice" class="fixed left-0 right-0 bottom-0 z-[70] bg-charcoal text-cream text-sm">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -196,20 +238,21 @@ fbq('track','PageView');
     <a href="/" class="focus-ring inline-block leading-none">
       <img src="/assets/img/bella-casa-co-logo-420.webp" alt="Bella Casa Co. logo" class="h-24 md:h-28 w-auto" srcset="/assets/img/bella-casa-co-logo-420.webp 420w, /assets/img/bella-casa-co-logo-760.webp 760w" sizes="(min-width: 768px) 191px, 164px" width="760" height="447" decoding="async">
     </a>
-    <a href="tel:+61451671500" class="focus-ring font-mono text-sm tracking-wide text-ink hover:text-golddeep transition-colors">Call 0451 671 500</a>
+    <a href="tel:+61451671500" class="lp-call focus-ring whitespace-nowrap font-mono text-sm tracking-wide text-ink hover:text-golddeep transition-colors">Call 0451 671 500</a>
   </div>
 </header>
 <main id="main" class="pt-32 lg:pt-36">
   <!-- ============ HERO + QUIZ ============ -->
-  <section class="pt-4 pb-12 lg:pt-8 lg:pb-20">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-x-14 gap-y-10 items-start">
+  <section class="lp-hero pt-4 pb-12 lg:pt-8 lg:pb-20">
+    <div class="lp-grid max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-x-14 gap-y-10 items-start">
       <div class="contents lg:block lg:col-span-6">
       <div class="order-1">
-        <span class="eyebrow flex text-golddeep mb-5">FREE CONSULTATION &middot; MELBOURNE</span>
-        <h1 class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">A luxury bathroom, on <span class="italic text-golddeep">one fixed price.</span></h1>
-        <p class="mt-5 text-lg text-ink/70 leading-relaxed max-w-lg">Answer six quick questions for a free, no-obligation consultation. We call you, look at photos of your bathroom and give you an indicative price range before anyone visits your home.</p>
+        <span class="lp-eyebrow eyebrow flex text-golddeep mb-5">FREE CONSULTATION &middot; MELBOURNE</span>
+        <h1 class="lp-title font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">A luxury bathroom, on <span class="italic text-golddeep">one fixed price.</span></h1>
+        <p class="lp-lead mt-5 text-lg text-ink/70 leading-relaxed max-w-lg">Answer six quick questions for a free, <span class="whitespace-nowrap">no-obligation</span> consultation.<span class="lp-wide"> We call you, look at photos of your bathroom and give you an indicative price range before anyone visits your home.</span></p>
       </div>
       <div class="order-3 lg:mt-10">
+        <p class="lp-narrow text-ink/70 leading-relaxed mb-6">We call you, look at photos of your bathroom and give you an indicative price range before anyone visits your home.</p>
         <ul class="space-y-3 text-ink/80 leading-relaxed">
           <li class="flex gap-3"><span class="text-golddeep">&#9670;</span><span>One fixed price, agreed before work begins.</span></li>
           <li class="flex gap-3"><span class="text-golddeep">&#9670;</span><span>A bathroom renovation can take anywhere from 2 to 3 weeks, depending on how big the renovation is.</span></li>
@@ -762,6 +805,17 @@ fbq('track','PageView');
       btn.disabled = true; btn.textContent = 'Sending...';
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) { btn.disabled = false; btn.textContent = btnText; } });
+  })();
+</script>
+<script>
+  // on phones the cookie notice gets out of the way once someone starts answering (it comes back on the next visit unless they tap "Got it")
+  (function () {
+    var quiz = document.getElementById('quiz');
+    if (!quiz) return;
+    quiz.addEventListener('click', function () {
+      var n = document.getElementById('cookie-notice');
+      if (n && window.matchMedia && window.matchMedia('(max-width: 767px)').matches) n.style.display = 'none';
+    });
   })();
 </script>
 

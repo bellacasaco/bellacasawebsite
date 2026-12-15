@@ -131,11 +131,19 @@
   .bc-quiz summary::-webkit-details-marker { display: none; }
   .bc-quiz details[open] > summary .quiz-plus { transform: rotate(45deg); }
   .bc-quiz .quiz-plus { display: inline-block; transition: transform .3s ease; }
+  .bc-quiz .quiz-tiles .quiz-choice { height: 100%; justify-content: center; text-align: center; gap: 0; padding-inline: 8px; }
+  .bc-quiz .quiz-tiles .quiz-dot { position: absolute; opacity: 0; pointer-events: none; }
+  .bc-quiz .quiz-tiles .quiz-choice:focus-within { outline: 2px solid #B89768; outline-offset: 2px; }
+  .bc-quiz .quiz-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .bc-quiz .quiz-seg .quiz-pill { justify-content: center; padding: 10px 2px; gap: 0; font-size: 0.8125rem; }
+  .bc-quiz .quiz-seg .quiz-dot { position: absolute; opacity: 0; pointer-events: none; }
+  .bc-quiz .quiz-seg .quiz-pill.quiz-selected { background-color: #1A1A1A; border-color: #1A1A1A; color: #F4F0EA; }
+  .bc-quiz .quiz-seg .quiz-pill:focus-within { outline: 2px solid #B89768; outline-offset: 2px; }
 </style>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; } window.scrollTo(0, 0);</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["HomeAndConstructionBusiness","GeneralContractor"],"@id":"https://bellacasaco.com.au/#business","name":"Bella Casa Co.","url":"https://bellacasaco.com.au/","description":"Bella Casa Co. is a Melbourne bathroom renovation company delivering luxury bathroom and ensuite renovations on a fixed price and a dated schedule.","logo":{"@type":"ImageObject","@id":"https://bellacasaco.com.au/#logo","url":"https://bellacasaco.com.au/assets/img/bella-casa-co-logo-512.png","contentUrl":"https://bellacasaco.com.au/assets/img/bella-casa-co-logo-512.png","width":512,"height":301,"caption":"Bella Casa Co."},"image":"https://bellacasaco.com.au/assets/img/og/home.jpg","telephone":"+61451671500","email":"info@bellacasaco.com.au","priceRange":"$$$","address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"areaServed":[{"@type":"City","name":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},{"@type":"Place","name":"Preston"},{"@type":"Place","name":"Coburg"},{"@type":"Place","name":"Essendon"},{"@type":"Place","name":"Doreen"},{"@type":"Place","name":"Box Hill"},{"@type":"Place","name":"Doncaster"},{"@type":"Place","name":"Camberwell"},{"@type":"Place","name":"Brighton"},{"@type":"Place","name":"St Kilda"},{"@type":"Place","name":"Dandenong"},{"@type":"Place","name":"Footscray"},{"@type":"Place","name":"Werribee"},{"@type":"Place","name":"Point Cook"}],"knowsAbout":["Bathroom renovations","Ensuite renovations","Luxury bathroom design","Bathroom waterproofing","Wall and floor tiling","Walk-in showers and wet rooms"],"contactPoint":{"@type":"ContactPoint","telephone":"+61451671500","email":"info@bellacasaco.com.au","contactType":"customer service","areaServed":"AU-VIC","availableLanguage":"English"},"sameAs":["https://www.instagram.com/bellacasa.melb","https://www.facebook.com/bellacasamelb","https://www.tiktok.com/@bellacasa.melb","https://share.google/gq7eBFYQlQviXc9SB"]},{"@type":"WebSite","@id":"https://bellacasaco.com.au/#website","url":"https://bellacasaco.com.au/","name":"Bella Casa Co.","description":"Luxury bathroom renovations in Melbourne.","inLanguage":"en-AU","publisher":{"@id":"https://bellacasaco.com.au/#business"}},{"@type":"ContactPage","@id":"https://bellacasaco.com.au/contact.html#webpage","url":"https://bellacasaco.com.au/contact.html","name":"Bathroom Renovation Quote Melbourne | Contact Bella Casa Co.","description":"Request a bathroom renovation quote in Melbourne. Tell Bella Casa Co. about your project and we will arrange a consultation and a fixed-price quote.","inLanguage":"en-AU","isPartOf":{"@id":"https://bellacasaco.com.au/#website"},"about":{"@id":"https://bellacasaco.com.au/#business"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://bellacasaco.com.au/contact.html#primaryimage","url":"https://bellacasaco.com.au/assets/img/og/contact.jpg","contentUrl":"https://bellacasaco.com.au/assets/img/og/contact.jpg","width":1200,"height":630,"caption":"The Garden Bath main bathroom renovation by Bella Casa Co. in Melbourne"},"dateModified":"2026-11-22","breadcrumb":{"@id":"https://bellacasaco.com.au/contact.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://bellacasaco.com.au/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bellacasaco.com.au/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://bellacasaco.com.au/contact.html"}]},{"@type":"FAQPage","@id":"https://bellacasaco.com.au/contact.html#faq","isPartOf":{"@id":"https://bellacasaco.com.au/contact.html#webpage"},"inLanguage":"en-AU","mainEntity":[{"@type":"Question","name":"How much does a luxury bathroom renovation cost?","acceptedAnswer":{"@type":"Answer","text":"Our indicative starting price is $27,500 (inc. GST), with materials supplied from our standard range. That is a base, not a final quote: upgrades cost extra, and the price can go well above it depending on the size and scope of your project. We assess your space in detail before we give you a number, and every project is then delivered on a single, fixed price agreed before work begins. If anything changes once work is underway, whether that's something you'd like to add or something unexpected we uncover, we always discuss it and agree on any cost impact with you first. Our bathroom renovation cost guide explains what shapes the price."}},{"@type":"Question","name":"How long does a typical renovation take?","acceptedAnswer":{"@type":"Answer","text":"We work efficiently to complete every renovation as quickly as the scope safely allows, without cutting corners on quality. A bathroom renovation can take anywhere from 2 to 3 weeks, depending on how big the renovation is. During your consultation we'll map out a clear, dated schedule so you know when work starts and when it's expected to finish, then manage the project closely to keep it on track."}},{"@type":"Question","name":"Is the quote really fixed?","acceptedAnswer":{"@type":"Answer","text":"In the vast majority of cases, yes. We map out the full scope of work up front, so the price you agree to is the price you pay at handover. The only exception is if something unexpected is uncovered once work has started, rare, but possible in any renovation, in which case we always stop and agree on any cost impact with you before continuing."}},{"@type":"Question","name":"What areas do you service?","acceptedAnswer":{"@type":"Answer","text":"We service Northern, Eastern, Southern and Western Melbourne. Get in touch and we'll confirm whether your address falls within our current service area. See our Melbourne service areas ."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Answer the short quiz above, it takes about a minute. We call you as soon as we can, and always within 1 day. You text or email us 2 to 4 photos of your bathroom, and we reply with an indicative price range. If it suits, we book a free visit to measure up and confirm your fixed price."}},{"@type":"Question","name":"Do I need to move out during the renovation?","acceptedAnswer":{"@type":"Answer","text":"Most homeowners stay in the house during a bathroom renovation, though that room is out of use for the length of the job. We'll talk through what's practical for your household as part of the consultation."}},{"@type":"Question","name":"What happens if you find something unexpected once work starts?","acceptedAnswer":{"@type":"Answer","text":"Older homes especially can reveal surprises once walls or floors are opened up. If that happens, we stop, show you exactly what we've found and what it means, and agree on next steps and any cost impact together before continuing. You are never billed for extra work without being told first."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["HomeAndConstructionBusiness","GeneralContractor"],"@id":"https://bellacasaco.com.au/#business","name":"Bella Casa Co.","url":"https://bellacasaco.com.au/","description":"Bella Casa Co. is a Melbourne bathroom renovation company delivering luxury bathroom and ensuite renovations on a fixed price and a dated schedule.","logo":{"@type":"ImageObject","@id":"https://bellacasaco.com.au/#logo","url":"https://bellacasaco.com.au/assets/img/bella-casa-co-logo-512.png","contentUrl":"https://bellacasaco.com.au/assets/img/bella-casa-co-logo-512.png","width":512,"height":301,"caption":"Bella Casa Co."},"image":"https://bellacasaco.com.au/assets/img/og/home.jpg","telephone":"+61451671500","email":"info@bellacasaco.com.au","priceRange":"$$$","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:00"}],"address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"areaServed":[{"@type":"City","name":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},{"@type":"Place","name":"Preston"},{"@type":"Place","name":"Coburg"},{"@type":"Place","name":"Essendon"},{"@type":"Place","name":"Doreen"},{"@type":"Place","name":"Box Hill"},{"@type":"Place","name":"Doncaster"},{"@type":"Place","name":"Camberwell"},{"@type":"Place","name":"Brighton"},{"@type":"Place","name":"St Kilda"},{"@type":"Place","name":"Dandenong"},{"@type":"Place","name":"Footscray"},{"@type":"Place","name":"Werribee"},{"@type":"Place","name":"Point Cook"}],"knowsAbout":["Bathroom renovations","Ensuite renovations","Luxury bathroom design","Bathroom waterproofing","Wall and floor tiling","Walk-in showers and wet rooms"],"contactPoint":{"@type":"ContactPoint","telephone":"+61451671500","email":"info@bellacasaco.com.au","contactType":"customer service","areaServed":"AU-VIC","availableLanguage":"English"},"sameAs":["https://www.instagram.com/bellacasa.melb","https://www.facebook.com/bellacasamelb","https://www.tiktok.com/@bellacasa.melb","https://share.google/gq7eBFYQlQviXc9SB"]},{"@type":"WebSite","@id":"https://bellacasaco.com.au/#website","url":"https://bellacasaco.com.au/","name":"Bella Casa Co.","description":"Luxury bathroom renovations in Melbourne.","inLanguage":"en-AU","publisher":{"@id":"https://bellacasaco.com.au/#business"}},{"@type":"ContactPage","@id":"https://bellacasaco.com.au/contact.html#webpage","url":"https://bellacasaco.com.au/contact.html","name":"Bathroom Renovation Quote Melbourne | Contact Bella Casa Co.","description":"Request a bathroom renovation quote in Melbourne. Tell Bella Casa Co. about your project and we will arrange a consultation and a fixed-price quote.","inLanguage":"en-AU","isPartOf":{"@id":"https://bellacasaco.com.au/#website"},"about":{"@id":"https://bellacasaco.com.au/#business"},"primaryImageOfPage":{"@type":"ImageObject","@id":"https://bellacasaco.com.au/contact.html#primaryimage","url":"https://bellacasaco.com.au/assets/img/og/contact.jpg","contentUrl":"https://bellacasaco.com.au/assets/img/og/contact.jpg","width":1200,"height":630,"caption":"The Garden Bath main bathroom renovation by Bella Casa Co. in Melbourne"},"dateModified":"2026-12-14","breadcrumb":{"@id":"https://bellacasaco.com.au/contact.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://bellacasaco.com.au/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bellacasaco.com.au/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://bellacasaco.com.au/contact.html"}]},{"@type":"FAQPage","@id":"https://bellacasaco.com.au/contact.html#faq","isPartOf":{"@id":"https://bellacasaco.com.au/contact.html#webpage"},"inLanguage":"en-AU","mainEntity":[{"@type":"Question","name":"How much does a luxury bathroom renovation cost?","acceptedAnswer":{"@type":"Answer","text":"Our indicative starting price is $27,500 (inc. GST), with materials supplied from our standard range. That is a base, not a final quote: upgrades cost extra, and the price can go well above it depending on the size and scope of your project. We assess your space in detail before we give you a number, and every project is then delivered on a single, fixed price agreed before work begins. If anything changes once work is underway, whether that's something you'd like to add or something unexpected we uncover, we always discuss it and agree on any cost impact with you first. Our bathroom renovation cost guide explains what shapes the price."}},{"@type":"Question","name":"How long does a typical renovation take?","acceptedAnswer":{"@type":"Answer","text":"We work efficiently to complete every renovation as quickly as the scope safely allows, without cutting corners on quality. A bathroom renovation can take anywhere from 2 to 3 weeks, depending on how big the renovation is. During your consultation we'll map out a clear, dated schedule so you know when work starts and when it's expected to finish, then manage the project closely to keep it on track."}},{"@type":"Question","name":"Is the quote really fixed?","acceptedAnswer":{"@type":"Answer","text":"In the vast majority of cases, yes. We map out the full scope of work up front, so the price you agree to is the price you pay at handover. The only exception is if something unexpected is uncovered once work has started, rare, but possible in any renovation, in which case we always stop and agree on any cost impact with you before continuing."}},{"@type":"Question","name":"What areas do you service?","acceptedAnswer":{"@type":"Answer","text":"We service Northern, Eastern, Southern and Western Melbourne. Get in touch and we'll confirm whether your address falls within our current service area. See our Melbourne service areas ."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Answer the short quiz above, it takes about a minute. We call you as soon as we can, and always within 1 day. You text or email us 2 to 4 photos of your bathroom, and we reply with an indicative price range. If it suits, we book a free visit to measure up and confirm your fixed price."}},{"@type":"Question","name":"Do I need to move out during the renovation?","acceptedAnswer":{"@type":"Answer","text":"Most homeowners stay in the house during a bathroom renovation, though that room is out of use for the length of the job. We'll talk through what's practical for your household as part of the consultation."}},{"@type":"Question","name":"What happens if you find something unexpected once work starts?","acceptedAnswer":{"@type":"Answer","text":"Older homes especially can reveal surprises once walls or floors are opened up. If that happens, we stop, show you exactly what we've found and what it means, and agree on next steps and any cost impact together before continuing. You are never billed for extra work without being told first."}}]}]}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZR957Q6NK"></script>
 <script>
@@ -290,6 +298,7 @@ fbq('track','PageView');
           <a href="mailto:info@bellacasaco.com.au" class="focus-ring flex items-center gap-2 text-parchment hover:text-brass transition-colors">
             <span class="font-mono text-sm">info@bellacasaco.com.au</span>
           </a>
+          <p class="font-mono text-sm text-parchment/50">Open 7 days, 8am to 6pm</p>
           <p class="font-mono text-sm text-parchment/50">Servicing <a href="/bathroom-renovations-northern-melbourne.html" class="underline underline-offset-4 decoration-parchment/20 hover:text-brass transition-colors">Northern</a>, <a href="/bathroom-renovations-eastern-melbourne.html" class="underline underline-offset-4 decoration-parchment/20 hover:text-brass transition-colors">Eastern</a>, <a href="/bathroom-renovations-southern-melbourne.html" class="underline underline-offset-4 decoration-parchment/20 hover:text-brass transition-colors">Southern</a> &amp; <a href="/bathroom-renovations-western-melbourne.html" class="underline underline-offset-4 decoration-parchment/20 hover:text-brass transition-colors">Western</a> Melbourne</p>
         </div>
       </div>
@@ -298,11 +307,11 @@ fbq('track','PageView');
 <div id="quiz" class="bc-quiz bg-card border border-ink/10 p-6 sm:p-8">
   <div class="quiz-ui" id="quiz-ui">
     <div class="mb-4 flex items-center justify-between">
-      <span class="font-mono text-[10px] tracking-[0.15em] text-ink/50" id="quiz-progress-label" aria-live="polite">STEP 1 OF 6</span>
+      <span class="font-mono text-[10px] tracking-[0.15em] text-ink/50" id="quiz-progress-label" aria-live="polite">STEP 1 OF 5</span>
       <button type="button" id="quiz-back" class="hidden focus-ring font-mono text-[10px] tracking-[0.15em] text-ink/50 hover:text-golddeep transition-colors">&larr; BACK</button>
     </div>
     <div class="h-1 bg-ink/10 mb-8">
-      <div id="quiz-progress-bar" class="h-1 bg-gold transition-[width] duration-300" style="width:16.6667%"></div>
+      <div id="quiz-progress-bar" class="h-1 bg-gold transition-[width] duration-300" style="width:20%"></div>
     </div>
   </div>
 
@@ -316,11 +325,11 @@ fbq('track','PageView');
 
     <div class="quiz-step" data-quiz-step="1">
       <p id="q1-title" class="font-serif text-2xl leading-snug mb-5" data-quiz-title tabindex="-1">What are we renovating?</p>
-      <div class="grid gap-3" role="radiogroup" aria-labelledby="q1-title">
+      <div class="quiz-tiles grid grid-cols-2 gap-2 sm:gap-3" role="radiogroup" aria-labelledby="q1-title">
         <label class="quiz-choice"><input type="radio" name="renovating" value="Main bathroom" data-key="main" data-short="Main bathroom" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Main bathroom</span></label>
         <label class="quiz-choice"><input type="radio" name="renovating" value="Ensuite" data-key="ensuite" data-short="Ensuite" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Ensuite</span></label>
-        <label class="quiz-choice"><input type="radio" name="renovating" value="More than one bathroom" data-key="multi" data-short="2+ bathrooms" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>More than one bathroom</span></label>
-        <label class="quiz-choice"><input type="radio" name="renovating" value="Something else (laundry, kitchen...)" data-key="other" data-short="Other room" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Something else (laundry, kitchen...)</span></label>
+        <label class="quiz-choice"><input type="radio" name="renovating" value="More than one bathroom" data-key="multi" data-short="2+ bathrooms" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>More than one</span></label>
+        <label class="quiz-choice"><input type="radio" name="renovating" value="Something else (laundry, kitchen...)" data-key="other" data-short="Other room" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Something else</span></label>
       </div>
       <p class="quiz-error hidden mt-3 text-xs text-red-600" role="alert">Please choose an option.</p>
       <button type="button" class="quiz-next hidden focus-ring mt-5 w-full sm:w-auto bg-ink text-cream px-8 py-3.5 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Continue</button>
@@ -331,7 +340,7 @@ fbq('track','PageView');
       <div class="grid gap-3" role="radiogroup" aria-labelledby="q2-title">
         <label class="quiz-choice"><input type="radio" name="owns_home" value="Yes, I live in it" data-key="live" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Yes, I live in it</span></label>
         <label class="quiz-choice"><input type="radio" name="owns_home" value="Yes, it&#39;s an investment property" data-key="invest" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>Yes, it&#39;s an investment property</span></label>
-        <label class="quiz-choice"><input type="radio" name="owns_home" value="I&#39;m buying it (settlement coming up)" data-key="buying" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>I&#39;m buying it (settlement coming up)</span></label>
+        <label class="quiz-choice"><input type="radio" name="owns_home" value="I&#39;m buying it (settlement coming up)" data-key="buying" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>I&#39;m buying it (settling soon)</span></label>
         <label class="quiz-choice"><input type="radio" name="owns_home" value="No, I rent" data-key="rent" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>No, I rent</span></label>
       </div>
       <p class="quiz-error hidden mt-3 text-xs text-red-600" role="alert">Please choose an option.</p>
@@ -362,22 +371,8 @@ fbq('track','PageView');
     </div>
 
     <div class="quiz-step" data-quiz-step="5">
-      <p id="q5-title" class="font-serif text-2xl leading-snug mb-4" data-quiz-title tabindex="-1">Does the price suit you?</p>
-      <p class="text-sm text-ink/70 leading-relaxed bg-cream border border-ink/10 p-4 mb-5">Our indicative starting price is $27,500 inc. GST, with materials supplied from our standard range: a base, not a quote. Upgrades cost extra, and size and layout can take it well above that. Your fixed price is confirmed after we assess your space.</p>
-      <p id="q5-sub" class="text-sm font-medium mb-3">How does that sit with your plans?</p>
-      <div class="grid gap-3" role="radiogroup" aria-labelledby="q5-title q5-sub">
-        <label class="quiz-choice"><input type="radio" name="price_fit" value="That works for me" data-key="works" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>That works for me</span></label>
-        <label class="quiz-choice"><input type="radio" name="price_fit" value="I&#39;m happy to invest more for a premium result" data-key="invest" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>I&#39;m happy to invest more for a premium result</span></label>
-        <label class="quiz-choice"><input type="radio" name="price_fit" value="I&#39;d like to understand what&#39;s included first" data-key="include" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>I&#39;d like to understand what&#39;s included first</span></label>
-        <label class="quiz-choice"><input type="radio" name="price_fit" value="That&#39;s more than I had in mind" data-key="more" class="sr-only" required><span class="quiz-dot" aria-hidden="true"></span><span>That&#39;s more than I had in mind</span></label>
-      </div>
-      <p class="quiz-error hidden mt-3 text-xs text-red-600" role="alert">Please choose an option.</p>
-      <button type="button" class="quiz-next hidden focus-ring mt-5 w-full sm:w-auto bg-ink text-cream px-8 py-3.5 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Continue</button>
-    </div>
-
-    <div class="quiz-step" data-quiz-step="6">
-      <p id="q6-title" class="font-serif text-2xl leading-snug mb-2" data-quiz-title tabindex="-1">Last step: how do we reach you?</p>
-      <p class="text-sm text-ink/60 leading-relaxed mb-6">We'll call to talk it through. No obligation and no pressure.</p>
+      <p id="q5-title" class="font-serif text-2xl leading-snug mb-2" data-quiz-title tabindex="-1">Last step: your details</p>
+      <p class="text-sm text-ink/60 leading-relaxed mb-5">We call you within 1 day. No obligation, no pressure.</p>
       <div class="space-y-5">
         <div>
           <label for="q-name" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-2">NAME</label>
@@ -390,40 +385,29 @@ fbq('track','PageView');
           <p id="phone-error" class="hidden mt-1.5 text-xs text-red-600">Enter a valid Australian phone number.</p>
         </div>
         <div>
-          <label for="q-email" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-2">EMAIL</label>
-          <input id="q-email" name="email" type="email" required autocomplete="email" class="focus-ring w-full bg-transparent border-b border-ink/30 py-3 text-ink placeholder:text-ink/30 focus:border-gold outline-none transition-colors" placeholder="jane@email.com">
-          <p id="email-error" class="hidden mt-1.5 text-xs text-red-600">Enter a valid email address.</p>
+          <label for="q-email" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-2">EMAIL (OPTIONAL)</label>
+          <input id="q-email" name="email" type="email" autocomplete="email" class="focus-ring w-full bg-transparent border-b border-ink/30 py-3 text-ink placeholder:text-ink/30 focus:border-gold outline-none transition-colors" placeholder="jane@email.com">
+          <p id="email-error" class="hidden mt-1.5 text-xs text-red-600">Enter a valid email address, or leave it blank.</p>
         </div>
         <div>
           <span id="q-time-label" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-3">BEST TIME TO CALL</span>
-          <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="q-time-label">
-          <label class="quiz-pill"><input type="radio" name="best_time_to_call" value="As soon as possible" class="sr-only" checked><span class="quiz-dot" aria-hidden="true"></span><span>As soon as possible</span></label>
+          <div class="quiz-seg" role="radiogroup" aria-labelledby="q-time-label">
+          <label class="quiz-pill"><input type="radio" name="best_time_to_call" value="As soon as possible" class="sr-only" checked><span class="quiz-dot" aria-hidden="true"></span><span>ASAP</span></label>
           <label class="quiz-pill"><input type="radio" name="best_time_to_call" value="Morning" class="sr-only"><span class="quiz-dot" aria-hidden="true"></span><span>Morning</span></label>
           <label class="quiz-pill"><input type="radio" name="best_time_to_call" value="Afternoon" class="sr-only"><span class="quiz-dot" aria-hidden="true"></span><span>Afternoon</span></label>
           <label class="quiz-pill"><input type="radio" name="best_time_to_call" value="Evening" class="sr-only"><span class="quiz-dot" aria-hidden="true"></span><span>Evening</span></label>
           </div>
         </div>
-        <details class="border-t border-ink/10 pt-4">
-          <summary class="focus-ring cursor-pointer list-none text-sm text-ink/70 hover:text-golddeep transition-colors"><span class="quiz-plus text-golddeep mr-2" aria-hidden="true">+</span>Add photos or details (optional)</summary>
-          <div class="mt-4 space-y-5">
-            <div>
-              <label for="q-photos" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-2">PHOTOS OF YOUR BATHROOM</label>
-              <input id="q-photos" name="photos" type="file" accept="image/*" multiple class="focus-ring w-full bg-transparent border border-dashed border-ink/30 py-4 px-3 text-sm text-ink/60 outline-none focus:border-gold transition-colors file:mr-4 file:border-0 file:bg-ink file:text-cream file:px-4 file:py-2 file:text-xs file:tracking-wide file:cursor-pointer">
-              <p class="mt-2 text-xs text-ink/50">2 to 4 photos is plenty. Too big to attach? Skip this and text them to 0451 671 500 after you send.</p>
-              <p id="photos-error" class="hidden mt-2 text-xs text-red-600" role="alert"></p>
-            </div>
-            <div>
-              <span id="q-tiles-label" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-3">TILES AND FIXTURES CHOSEN YET?</span>
-              <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="q-tiles-label">
-          <label class="quiz-pill"><input type="radio" name="tiles_fixtures_chosen" value="Yes" class="sr-only"><span class="quiz-dot" aria-hidden="true"></span><span>Yes, chosen</span></label>
-          <label class="quiz-pill"><input type="radio" name="tiles_fixtures_chosen" value="Not yet" class="sr-only"><span class="quiz-dot" aria-hidden="true"></span><span>Not yet</span></label>
-              </div>
-            </div>
-          </div>
-        </details>
+        <div>
+          <label for="q-photos" class="block font-mono text-[10px] tracking-[0.15em] text-ink/50 mb-2">PHOTOS OF YOUR BATHROOM (OPTIONAL)</label>
+          <input id="q-photos" name="photos" type="file" accept="image/*" multiple class="focus-ring w-full bg-transparent border border-dashed border-ink/30 py-4 px-3 text-sm text-ink/60 outline-none focus:border-gold transition-colors file:mr-4 file:border-0 file:bg-ink file:text-cream file:px-4 file:py-2 file:text-xs file:tracking-wide file:cursor-pointer">
+          <p class="mt-2 text-xs text-ink/50">2 to 4 photos help us work out your price range. Too big to attach? Text them to 0451 671 500 after you send.</p>
+          <p id="photos-error" class="hidden mt-2 text-xs text-red-600" role="alert"></p>
+        </div>
       </div>
-      <p class="mt-6 text-xs text-ink/50 leading-relaxed">By sending this you agree we may call, text or email you about your enquiry. <a href="/privacy.html" class="underline underline-offset-2 hover:text-golddeep transition-colors">Privacy Policy</a>.</p>
-      <button type="submit" id="quiz-submit-btn" class="focus-ring mt-4 w-full bg-ink text-cream px-8 py-4 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Get my free consultation</button>
+
+      <button type="submit" id="quiz-submit-btn" class="focus-ring mt-4 w-full bg-ink text-cream px-8 py-4 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Get my free price range</button>
+      <p class="mt-3 text-xs text-ink/50 leading-relaxed">By sending this you agree we may call, text or email you about your enquiry. <a href="/privacy.html" class="underline underline-offset-2 hover:text-golddeep transition-colors">Privacy Policy</a>.</p>
     </div>
 
     <!-- source details, filled in by the script when the form is sent (they sit last so the enquiry email shows the answers first) -->
@@ -524,6 +508,7 @@ fbq('track','PageView');
         <div class="mt-5 space-y-1 text-sm">
           <a href="tel:+61451671500" class="focus-ring block hover:text-gold transition-colors">0451 671 500</a>
           <a href="mailto:info@bellacasaco.com.au" class="focus-ring block hover:text-gold transition-colors">info@bellacasaco.com.au</a>
+          <p>Open 7 days, 8am to 6pm</p>
           <a href="https://www.instagram.com/bellacasa.melb" target="_blank" rel="noopener" class="focus-ring block hover:text-gold transition-colors">bellacasa.melb</a>
         </div>
       </div>
@@ -538,6 +523,8 @@ fbq('track','PageView');
           <a href="/bathroom-renovation-ideas-melbourne.html" class="focus-ring hover:text-gold transition-colors">Bathroom Ideas</a>
           <a href="/luxury-bathroom-renovation-guide-melbourne.html" class="focus-ring hover:text-gold transition-colors">Luxury Bathroom Guide</a>
           <a href="/ensuite-renovations-melbourne.html" class="focus-ring hover:text-gold transition-colors">Ensuite Renovations</a>
+          <a href="/walk-in-shower-renovations-melbourne.html" class="focus-ring hover:text-gold transition-colors">Walk-In Showers</a>
+          <a href="/fixed-price-bathroom-renovations-melbourne.html" class="focus-ring hover:text-gold transition-colors">Fixed-Price Renovations</a>
           <a href="/service-areas.html" class="focus-ring hover:text-gold transition-colors">Service Areas</a>
           <a href="/why-us.html" class="focus-ring hover:text-gold transition-colors">Why Us</a>
           <a href="/portfolio.html" class="focus-ring hover:text-gold transition-colors">Portfolio</a>
@@ -780,7 +767,7 @@ fbq('track','PageView');
     }
     function vName() { return field('name', el('q-name').value.trim() !== ''); }
     function vPhone() { var d = digits(); return field('phone', d !== '' && AU.test(d), d === '' ? 'Please enter your phone number.' : 'Enter a valid Australian phone number.'); }
-    function vEmail() { var v = el('q-email').value.trim(); return field('email', v !== '' && EMAIL.test(v), v === '' ? 'Please enter your email address.' : 'Enter a valid email address.'); }
+    function vEmail() { var v = el('q-email').value.trim(); return field('email', v === '' || EMAIL.test(v), 'Enter a valid email address, or leave it blank.'); }   // email is optional (14 Dec 2026)
     [['name', vName], ['phone', vPhone], ['email', vEmail]].forEach(function (p) {
       var i = el('q-' + p[0]), e = el(p[0] + '-error');
       i.addEventListener('blur', p[1]);
@@ -788,10 +775,10 @@ fbq('track','PageView');
     });
 
     function grade() {
-      var ren = keyOf('renovating'), own = keyOf('owns_home'), when = keyOf('start_when'), price = keyOf('price_fit');
+      var ren = keyOf('renovating'), own = keyOf('owns_home'), when = keyOf('start_when');   // the price question was removed on 14 Dec 2026
       var hasPhotos = !!(photos.files && photos.files.length > 0);
-      if (when === 'researching' || price === 'more' || ren === 'other') return 'LATER';
-      var g = (own !== 'rent' && (when === 'asap' || when === 'soon') && (price === 'works' || price === 'invest')) ? 'HOT' : 'WARM';
+      if (when === 'researching' || ren === 'other') return 'LATER';
+      var g = (own !== 'rent' && (when === 'asap' || when === 'soon')) ? 'HOT' : 'WARM';
       if (g === 'WARM' && hasPhotos) g = 'HOT';
       return g;
     }
@@ -829,9 +816,10 @@ fbq('track','PageView');
       try { sessionStorage.setItem('bc_lead', lead); sessionStorage.removeItem('bc_lead_fired'); } catch (x) {}
       try { localStorage.setItem('bc_lead', lead); } catch (x) {}
       ev('quiz_submit', { lead_grade: g });
+      var em = el('q-email'); if (em.value.trim() === '') em.disabled = true;   // a blank optional email is not sent at all
       btn.disabled = true; btn.textContent = 'Sending...';
     });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { btn.disabled = false; btn.textContent = btnText; } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { btn.disabled = false; btn.textContent = btnText; el('q-email').disabled = false; } });
   })();
 </script>
 

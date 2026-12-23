@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your bathroom · Bella Casa Co.</title>
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/bella-casa-favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/icons/bella-casa-apple-touch-icon.png">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 600;font-display:swap;src:url(assets/fonts/fraunces-normal-300-600.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 500;font-display:swap;src:url(assets/fonts/fraunces-italic-300-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(assets/fonts/inter-normal-300-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-normal-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-normal-500.woff2) format('woff2')}
+
+:root{
+  --paper:#f4f0ea; --sheet:#fbfaf7; --ink:#1a1a1a; --soft:#585249; --faint:#857d72;
+  --line:rgba(26,26,26,.13); --line2:rgba(26,26,26,.3); --brass:#8c7355; --gold:#b89768; --espresso:#1c130c; --water:#1290f0;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.label{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.014em;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(42px,11.6vw,82px);line-height:1}
+h2{font-size:clamp(33px,8.6vw,56px);line-height:1.05}
+h3{font-size:24px;line-height:1.16;font-weight:400}
+
+.strip{background:var(--ink);color:var(--paper);font:400 11px/1.45 var(--mono);letter-spacing:.07em;text-align:center;padding:8px 14px}
+.strip.old{background:#8a3322}
+
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.mast img{height:56px;width:auto}
+.mast a{text-decoration:none;text-align:right;font:500 14px/1.4 var(--mono);white-space:nowrap}
+.mast a span{display:block;font:400 10px/1.7 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.docline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+/* a picture of the room: a soft studio sweep */
+.plate{position:relative;overflow:hidden;background:radial-gradient(95% 66% at 50% 46%,#fdfcfa 0%,#efe9df 58%,#e3dccf 100%);height:clamp(330px,100vw,560px)}
+.plate canvas,.plate .leaders{position:absolute;left:0;top:0;width:100%;height:100%}
+.plate canvas{display:block;touch-action:pan-y;cursor:grab}
+.plate canvas:active{cursor:grabbing}
+.plate canvas:focus-visible{outline-offset:-4px}
+.leaders{pointer-events:none;overflow:visible}
+.leaders line{stroke:var(--ink);stroke-width:1}
+.leaders circle{fill:var(--ink)}
+.tags{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+.tags span{position:absolute;left:0;top:0;white-space:nowrap;background:var(--sheet);border:1px solid var(--line2);font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:6px 8px 6px 9px;opacity:0}
+.plate .corner{position:absolute;left:var(--pad);top:11px;font:400 9.5px/1.6 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--faint);pointer-events:none;z-index:1}
+.plate .photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.plate.dark{background:radial-gradient(95% 66% at 50% 46%,#3b3129 0%,#211a15 60%,#15100d 100%)}
+.plate.dark .corner{color:rgba(244,240,234,.6)}
+.plate.dark .leaders line{stroke:#f4f0ea}
+.plate.dark .leaders circle{fill:#f4f0ea}
+
+.track{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.track i{height:2px;background:rgba(26,26,26,.15);transition:background .3s}
+.track i.on{background:var(--ink)}
+.figcap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.figcap .name{font:italic 300 20px/1.3 var(--serif)}
+.figcap .count{font:400 11px var(--mono);color:var(--faint);letter-spacing:.08em;margin-right:auto;padding-top:4px;font-variant-numeric:tabular-nums}
+.link{background:none;border:0;cursor:pointer;font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:11px 0;white-space:nowrap}
+.note{font-size:12.5px;line-height:1.5;color:var(--faint)}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "plate" "price"}
+.c-head{grid-area:head;padding:20px 0 14px}
+.c-head h1 em{display:block;font-style:italic;font-weight:300;color:var(--brass)}
+.c-head p{margin-top:10px;color:var(--soft);max-width:36ch;font-size:15px}
+.c-plate{grid-area:plate;min-width:0}
+.c-plate .plate{margin:0 calc(var(--pad) * -1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.c-plate .track{margin-top:12px}
+.c-price{grid-area:price;padding-top:22px}
+.ledger{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0 12px}
+.ledger .k{font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ledger .v{display:block;font:300 clamp(66px,20vw,104px)/1.02 var(--serif);letter-spacing:-.025em;font-variant-numeric:lining-nums tabular-nums;margin:6px 0 8px}
+.ledger .m{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:var(--soft)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:12px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);font:500 12.5px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--espresso)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--sheet)}
+.btn svg{width:18px;height:10px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
+.c-price .btn{margin-top:14px}
+.jumps{display:flex;justify-content:space-between;gap:16px;margin-top:6px}
+
+/* section headings */
+.head{border-top:1px solid var(--ink);padding-top:14px}
+.head .label{margin-bottom:18px}
+.head p{margin-top:14px;color:var(--soft);max-width:44ch}
+
+/* 01: the work */
+.work{padding-top:84px}
+.seq{margin-top:26px}
+.stick{position:sticky;top:0;z-index:20;background:var(--paper);margin:0 calc(var(--pad) * -1);border-bottom:1px solid var(--ink)}
+.stick .plate{height:clamp(250px,46vh,470px);border-top:1px solid var(--line)}
+.stick .under{padding:9px var(--pad) 0}
+.stick .figcap{min-height:42px}
+.stages{list-style:none}
+.stages li{min-height:44vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:26px 0;opacity:.28;transition:opacity .35s}
+.stages li.on{opacity:1}
+.stages li:last-child{border-bottom:0}
+.stages .no{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.stages .no b{font:300 52px/1 var(--serif);color:var(--brass);font-variant-numeric:lining-nums}
+.stages p{margin-top:10px;color:var(--soft);max-width:42ch}
+.inc{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:500 11.5px/1.45 var(--mono);letter-spacing:.04em;max-width:42ch}
+.inc svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--brass);stroke-width:1.8}
+.cert{display:flex;gap:11px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;max-width:40ch}
+.cert i{width:13px;height:13px;background:var(--water);flex:none;margin-top:4px}
+
+/* one price */
+.band{background:var(--espresso);color:#efe7da;margin-top:72px;padding:64px 0 60px}
+.band .label{color:var(--gold)}
+.band h2{margin-top:14px;color:#f6efe2}
+.band .v{display:block;font:300 clamp(76px,23vw,184px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;margin:28px 0 6px;color:#f6efe2}
+.band .sub{font:400 11px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#b7a892}
+.band .rule{margin-top:28px;padding-top:18px;border-top:1px solid rgba(244,239,231,.18);color:#d3c8b8;max-width:52ch;font-size:15px}
+
+/* 02: ideas only */
+.play{background:var(--sheet);border-bottom:1px solid var(--line);padding:68px 0 70px}
+.only{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ink);padding:14px 16px;margin-top:22px;font-size:14px;line-height:1.5;max-width:560px}
+.only b{font:500 11px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.studio{margin-top:22px}
+.studio .plate{margin:0 calc(var(--pad) * -1);height:clamp(320px,100vw,580px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tools{display:flex;align-items:center;gap:8px;padding:12px 0 6px}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line2);background:transparent;border-radius:2px;font:500 11px var(--mono);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.tool[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.tool svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.tools .hint{margin-left:auto;font:400 9.5px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);text-align:right}
+/* two rows on a phone, so every choice is in view */
+.tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:8px 0 0;box-shadow:inset 0 -1px 0 var(--line)}
+.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0 9px;font:500 14.5px/1.4 var(--sans);color:var(--faint);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;padding-top:18px}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:none;border:0;cursor:pointer;text-align:left;display:block;min-width:0}
+.opt .pic{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid var(--line);background:var(--paper);overflow:hidden;transition:outline-color .2s;outline:2px solid transparent;outline-offset:2px}
+.opts.n2 .opt .pic{aspect-ratio:5/3}
+.opts.n3 .opt .pic{aspect-ratio:5/4}
+.opt .pic img{width:100%;height:100%;object-fit:cover}
+.opt .pic .ico{width:56%;max-width:74px;height:auto;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.opt .pic .plan{width:84%;height:auto}
+.plan *{fill:none;stroke:var(--ink);stroke-width:1.1px;vector-effect:non-scaling-stroke}
+.plan .w{stroke-width:2.4px}
+.plan .t{stroke-width:.8px;opacity:.65}
+.opt .t2{display:block;margin-top:8px;font-size:12.5px;line-height:1.3;color:var(--soft)}
+.opt[aria-pressed=true] .pic{outline-color:var(--ink)}
+.opt[aria-pressed=true] .t2{color:var(--ink);font-weight:600}
+.opts.flash .pic{animation:flash .9s ease}
+@keyframes flash{35%{outline-color:var(--gold)}}
+.tabnote{margin-top:14px;font-size:13px;line-height:1.5;color:var(--soft);max-width:52ch}
+.ask{margin-top:24px;max-width:420px}
+.play .note{margin-top:14px;max-width:60ch}
+
+/* 03: past jobs */
+.jobs{padding-top:84px}
+.ba{margin-top:26px}
+.ba .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd6ca}
+.ba .frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.ba .frame .was{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;margin-left:-.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.35)}
+.ba .handle::after{content:'‹ ›';position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px/1 var(--sans);letter-spacing:2px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.ba .lab{position:absolute;top:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(251,250,247,.93);padding:7px 9px}
+.ba .lab.l{left:10px}.ba .lab.r{right:10px}
+.ba input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+.ba input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:600px}
+.ba input::-moz-range-thumb{width:44px;height:600px;opacity:0}
+.ba input:focus-visible{opacity:.001}
+.ba .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid var(--line)}
+.ba .cap b{font:400 22px/1.3 var(--serif)}
+.ba .cap span{font-size:14px;color:var(--soft)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;opacity:.5;transition:opacity .2s;outline:1px solid transparent;outline-offset:2px}
+.thumbs button[aria-pressed=true]{opacity:1;outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* 04: in their words */
+.said{padding-top:84px}
+.said .list{margin-top:26px;border-top:1px solid var(--ink)}
+.said figure{padding:28px 0 26px;border-bottom:1px solid var(--line)}
+.said blockquote{font:300 19px/1.55 var(--serif)}
+.said blockquote::before{content:'“';display:block;height:34px;font:300 60px/1 var(--serif);color:var(--brass)}
+.said blockquote p+p{margin-top:12px}
+.said figcaption{margin-top:18px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media (min-width:960px){.said .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.said figure{border-bottom:0}}
+
+/* 05: from here */
+.after{padding-top:84px;padding-bottom:76px}
+.next{list-style:none;margin-top:12px}
+.next li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.next li b.n{grid-row:span 2;font:300 36px/1 var(--serif);color:var(--brass);font-variant-numeric:lining-nums}
+.next li strong{font-weight:600;font-size:15.5px}
+.next li span{color:var(--soft);font-size:15px}
+.faq{margin-top:44px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;font-weight:500;font-size:15.5px;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font:300 26px/1 var(--serif);color:var(--brass);flex:none}
+.faq details[open] summary::after{content:'−'}
+.faq details p{padding:0 0 20px;color:var(--soft);max-width:60ch;font-size:15px}
+.ends{display:grid;gap:10px;margin-top:34px;max-width:520px}
+.ends .link{justify-self:center}
+.after .note{margin-top:16px;max-width:60ch}
+
+/* footer */
+.foot{background:var(--espresso);color:#d9cfc0;padding:52px 0 118px}
+.foot img{height:88px;width:auto;margin-left:-6px}
+.foot .what{margin-top:12px;font:400 10.5px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a89a86}
+.foot dl{margin-top:30px;border-top:1px solid rgba(244,239,231,.16);max-width:560px}
+.foot dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid rgba(244,239,231,.16)}
+.foot dt{font:400 10.5px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a89a86}
+.foot dd a{display:block;padding:15px 0;text-decoration:none;font-size:15px;color:#f3ebde;overflow-wrap:anywhere;text-align:right}
+
+/* bar at the bottom */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fbfaf7;border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.bar.show{transform:none;visibility:visible;transition:transform .3s}
+.bar .in{display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:9px var(--pad)}
+.bar .pr{margin-right:auto;line-height:1.15;min-width:0}
+.bar .pr b{display:block;font:400 23px/1.15 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.bar .pr span{font:400 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.bar .btn{width:auto;min-height:44px;padding:0 13px;font-size:11px}
+
+/* pop-up sheets */
+.veil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;background:rgba(22,15,9,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.veil.on{opacity:1}
+.box{position:relative;background:var(--sheet);width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:30px var(--pad) calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);transform:translateY(24px);transition:transform .25s}
+.veil.on .box{transform:none}
+.box h2{font-size:32px;padding-right:36px}
+.box > p{margin-top:10px;color:var(--soft);font-size:15px}
+.box .x{position:absolute;right:8px;top:8px;width:44px;height:44px;background:none;border:0;cursor:pointer;font:300 30px/1 var(--serif)}
+.box .msg{margin-top:16px;padding:15px 16px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.box .acts{display:grid;gap:9px;margin-top:18px}
+.paper{margin-top:16px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(28,19,12,.14);padding:22px}
+.paper img{height:52px;width:auto}
+.paper .ph{margin-top:16px;font:400 23px/1.25 var(--serif)}
+.paper p{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--soft)}
+.paper .slot{margin:16px 0;border:1px dashed var(--gold);padding:14px;text-align:center;font-size:13.5px;line-height:1.5;color:var(--brass)}
+.paper i{display:block;height:7px;background:#eeeae2;margin:10px 0}
+.paper .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--ink);margin-top:16px;padding-top:12px}
+.paper .tot b{font:400 28px var(--serif);font-variant-numeric:lining-nums tabular-nums}
+
+/* their own document, full screen */
+.veil.doc{align-items:stretch;background:#241c15}
+.veil.doc .box{display:flex;flex-direction:column;max-width:900px;height:100%;max-height:none;overflow:hidden;padding:0;border:0;background:#241c15}
+.dochead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px var(--pad);background:var(--sheet);border-bottom:1px solid var(--ink)}
+.dochead b{font:400 20px/1.25 var(--serif)}
+.box .dochead .x{position:static;flex:none}
+.docpages{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.docpages img,.docpages canvas{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;cursor:zoom-in}
+.docpages.big img,.docpages.big canvas{width:230%;max-width:none;cursor:zoom-out}
+.dochint{padding:6px 0 4px;text-align:center;font-size:13px;color:#cbbfae}
+
+/* gentle entrance */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* short phones */
+@media (max-width:959px) and (max-height:700px){
+  .stick .plate{height:clamp(220px,42vh,300px)}
+  .stages li{min-height:40vh;padding:18px 0}
+  .stages .no{margin-bottom:6px}
+  .stages .no b{font-size:36px}
+  .stages p{font-size:14px;line-height:1.5}
+}
+@media (min-width:600px){
+  .opts{grid-template-columns:repeat(4,minmax(0,150px))}
+  .opts.n3{grid-template-columns:repeat(3,minmax(0,180px))}
+  .opts.n2{grid-template-columns:repeat(2,minmax(0,240px))}
+  .ba .frame{aspect-ratio:4/3}
+}
+@media (min-width:960px){
+  :root{--pad:40px}
+  .mast img{height:66px}
+  .cover{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head plate" "price plate";grid-template-rows:auto 1fr;column-gap:56px}
+  .c-head{padding:52px 0 22px}
+  .c-price{padding-top:6px}
+  .c-plate{padding-top:28px}
+  .c-plate .plate{margin:0;height:clamp(460px,72vh,700px);border:1px solid var(--line)}
+  .seq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+  .stick{order:2;margin:0;top:20px;border:1px solid var(--line);display:flex;flex-direction:column;height:calc(100vh - 110px)}
+  .stick .plate{flex:1;height:auto;border-top:0}
+  .stick .under{padding:12px 20px 2px}
+  .stages{order:1;padding-bottom:12vh}
+  .stages li{min-height:66vh}
+  .studio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;align-items:start}
+  .studio .plate{margin:0;height:600px;border:1px solid var(--line)}
+  .tabs{margin:0}
+  .opts,.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:48px;align-items:start}
+  .ba .frame{grid-row:span 2;aspect-ratio:4/3}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+}
+/* a customer's link: nothing shows until their own quote has loaded */
+html.gated{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;background:var(--paper);color:var(--ink)}
+#gate img{width:150px;margin:0 auto 22px;display:block}
+#gate h2{font:300 24px/1.3 var(--serif);margin:0 0 8px}
+#gate p{margin:0 0 18px;font-size:15px;line-height:1.5;max-width:34ch}
+#gate a{color:inherit;font-size:15px}
+#gate [hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="strip"></div>
+<header class="wrap mast">
+  <img src="assets/img/logo.png" alt="Bella Casa Co. Luxury residential renovations">
+  <a href="tel:+61451671500"><span>Talk to us</span>0451 671 500</a>
+</header>
+<noscript><p class="wrap" style="padding-top:20px;padding-bottom:20px">This page needs JavaScript. Call 0451 671 500 and we will send your written quote.</p></noscript>
+
+<main>
+  <div class="wrap">
+    <div class="docline"><span><bc-w data-word-cap>Quote</bc-w> <span data-ref></span></span><span data-issued></span></div>
+
+    <section class="cover">
+      <div class="c-head rise">
+        <h1>A new bathroom for <em data-name></em></h1>
+        <p>Your price, your written <bc-w data-word>quote</bc-w> and the build.</p>
+      </div>
+
+      <div class="c-plate rise d1">
+        <div class="plate" id="heroPlate"></div>
+        <div class="track" id="heroTrack" aria-hidden="true"></div>
+        <div class="figcap">
+          <span class="name" id="heroName">The old room</span><span class="count" id="heroCount">1 / 7</span>
+          <button type="button" class="link" id="replay">Play again</button>
+        </div>
+        <p class="note">An example room, not your layout or finishes.</p>
+      </div>
+
+      <div class="c-price rise d2">
+        <div class="ledger">
+          <span class="k" id="priceK">Your fixed price</span>
+          <b class="v" data-price></b>
+          <div class="m"><span>Including GST</span><span id="validBit">Valid until <span data-valid></span></span></div>
+        </div>
+        <button type="button" class="btn" data-act="pdf" id="heroBtn"><span>See your full written <bc-w data-word>quote</bc-w></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></button>
+        <div class="jumps">
+          <button type="button" class="link" data-jump="work">How it's built</button>
+          <button type="button" class="link" data-jump="play">Try some styles</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="head">
+        <span class="label">01 · The work</span>
+        <h2>How your bathroom is built</h2>
+        <p>Scroll to watch it happen, one stage at a time.</p>
+      </div>
+      <div class="seq">
+        <div class="stick">
+          <div class="plate" id="stepsPlate"><span class="corner">Example room</span></div>
+          <div class="under">
+            <div class="track" id="stepsTrack" aria-hidden="true"></div>
+            <div class="figcap"><span class="name" id="stepsName">The old room</span><span class="count" id="stepsCount">1 / 7</span></div>
+          </div>
+        </div>
+        <ol class="stages" id="stages"></ol>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" id="band"><div class="wrap">
+    <span class="label">All of it</span>
+    <h2 id="bandH">Every stage. One price.</h2>
+    <span class="v" data-price></span>
+    <p class="sub">Including GST · <bc-w data-word-cap>Quote</bc-w> <span data-ref></span></p>
+    <p class="rule" id="rule">Your written quote lists exactly what is in your price. If this page and your written quote ever differ, your written quote applies.</p>
+  </div></section>
+
+  <section class="play" id="play"><div class="wrap">
+    <div class="head">
+      <span class="label">02 · Ideas</span>
+      <h2>Have a play</h2>
+      <p>Try layouts, tiles, vanities, mirrors, tapware and light on the example room.</p>
+      <div class="only"><b>Ideas only</b><span>Nothing you tap here is part of your <bc-w data-word>quote</bc-w> or changes your price.</span></div>
+    </div>
+    <div class="studio">
+      <div>
+        <div class="plate" id="studioPlate"><span class="corner">Ideas only<br>Not included</span></div>
+        <div class="tools">
+          <button type="button" class="tool" id="evening" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10.2A5.6 5.6 0 0 1 5.8 3 5.6 5.6 0 1 0 13 10.2z"/></svg>Evening</button>
+          <button type="button" class="tool" id="water" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6.5a4.5 4.5 0 0 1 9 0zM5 9l-.6 2M8 9v3M11 9l.6 2"/></svg><span id="waterWord">Run shower</span></button>
+          <span class="hint">Drag to turn<br>Tap a fitting</span>
+        </div>
+      </div>
+      <div>
+        <div class="tabs" id="tabs" role="tablist" aria-label="What to change"></div>
+        <div class="opts" id="opts"></div>
+        <p class="tabnote" id="tabnote" hidden></p>
+        <button type="button" class="btn line ask" id="ask">Ask us about this look</button>
+        <p class="note">Not every option suits every bathroom. Like something that is not in your written <bc-w data-word>quote</bc-w>? Ask, and we send you an updated one first.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <section class="jobs">
+      <div class="head">
+        <span class="label">03 · Our work</span>
+        <h2>Rooms we have finished</h2>
+        <p>Drag across to see before and after. These are past jobs, so their finishes are not part of your <bc-w data-word>quote</bc-w>.</p>
+      </div>
+      <figure class="ba">
+        <div class="frame" id="frame" style="--x:50%">
+          <img id="jobAfter" alt="" loading="lazy">
+          <img id="jobBefore" class="was" alt="" loading="lazy">
+          <span class="lab l">Before</span><span class="lab r">After</span><span class="handle" aria-hidden="true"></span>
+          <input type="range" id="slide" min="0" max="100" value="50">
+        </div>
+        <figcaption class="cap"><b id="jobName"></b><span id="jobLine"></span></figcaption>
+        <div class="thumbs" id="thumbs"></div>
+      </figure>
+    </section>
+
+    <section class="said" id="saidBlock">
+      <div class="head">
+        <span class="label">04 · In their words</span>
+        <h2>What our customers wrote</h2>
+        <p>Word for word, the way they wrote it.</p>
+      </div>
+      <div class="list" id="said"></div>
+    </section>
+
+    <section class="after">
+      <div class="head">
+        <span class="label">05 · From here</span>
+        <h2>What happens next</h2>
+      </div>
+      <ol class="next">
+        <li><b class="n">1</b><strong>Read your written <bc-w data-word>quote</bc-w></strong><span>Everything in your price is listed there.</span></li>
+        <li><b class="n">2</b><strong>Tap "I'm keen"</strong><span>It writes the text to us for you.</span></li>
+        <li id="next3"><b class="n">3</b><strong>We go through it together</strong><span>We talk dates, then you read and sign the contract before anything is paid.</span></li>
+      </ol>
+      <div class="faq" id="faq"></div>
+      <div class="ends" id="ends">
+        <button type="button" class="btn" data-act="pdf"><span>See your full written <bc-w data-word>quote</bc-w></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></button>
+        <button type="button" class="btn line" data-act="go">I'm keen</button>
+        <a class="link" href="tel:+61451671500">Or call 0451 671 500</a>
+      </div>
+      <p class="note">Nothing is signed or paid on this page. If this page and your written <bc-w data-word>quote</bc-w> ever differ, your written <bc-w data-word>quote</bc-w> applies. <span id="trackNote">We can see when this <bc-w data-word>quote</bc-w> is opened and for how long, so we know when to follow up. </span><a href="https://bellacasaco.com.au/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <img src="assets/img/logo-night.png" alt="Bella Casa Co.">
+  <p class="what">Luxury residential renovations · Melbourne</p>
+  <dl>
+    <div><dt>Phone</dt><dd><a href="tel:+61451671500">0451 671 500</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:info@bellacasaco.com.au">info@bellacasaco.com.au</a></dd></div>
+    <div><dt>Website</dt><dd><a href="https://bellacasaco.com.au" target="_blank" rel="noopener">bellacasaco.com.au</a></dd></div>
+  </dl>
+</div></footer>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="pr"><b data-price></b><span>Inc. GST</span></div>
+  <button type="button" class="btn line" data-act="pdf"><span>Full <bc-w data-word>quote</bc-w></span></button>
+  <button type="button" class="btn" data-act="go">I'm keen</button>
+</div></div>
+
+<script src="js/quote-data.js"></script>
+<script src="js/room3d.js"></script>
+<script src="js/live.js"></script>
+<script>
+BC.boot(function () {
+  'use strict';
+  var Q = BC.q;
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var reduced = BC.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var behave = reduced ? 'auto' : 'smooth';
+
+  /* ONE price, typed once in quote-data.js. Nothing on this page calculates with it. */
+  var priceOk = typeof Q.total === 'number' && Q.total > 0;
+  var PRICE = priceOk ? '$' + Math.round(Q.total).toLocaleString('en-AU') : 'Call us';
+  var today;
+  try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { today = new Date().toISOString().slice(0, 10); }
+  var expired = !!(Q.validUntilISO && today > Q.validUntilISO) || !!(Q.sample && /[?&]expired/.test(location.search));
+
+  /* their document is a fixed quote, or an estimate that we still confirm in person: the words follow it */
+  var EST = !!(Q.doc && Q.doc.kind === 'estimate');
+  var WORD = EST ? 'estimate' : 'quote', CAP = EST ? 'Estimate' : 'Quote';
+  var scope = Q.scope || {}, HAS_WC = scope.toilet !== false, HAS_ELEC = scope.electrical !== false;
+
+  each('[data-price]', function (n) { n.textContent = PRICE; });
+  each('[data-name]', function (n) { n.textContent = Q.name; });
+  each('[data-ref]', function (n) { n.textContent = Q.ref; });
+  each('[data-valid]', function (n) { n.textContent = Q.validUntil; });
+  each('[data-issued]', function (n) { n.textContent = Q.issued; });
+  each('[data-word]', function (n) { n.textContent = WORD; });
+  each('[data-word-cap]', function (n) { n.textContent = CAP; });
+  document.title = 'Your ' + WORD + ' · Bella Casa Co.';
+  if (!Q.validUntil) $('validBit').textContent = EST ? 'Confirmed when we visit' : '';
+  $('trackNote').hidden = !Q.api;   /* only say we count opens when we do */
+  if (EST) {
+    $('priceK').textContent = 'Your estimate';
+    $('bandH').textContent = 'Every stage. One estimate.';
+    $('rule').textContent = 'Your written estimate lists what is in this price. We come out to confirm the final scope and price. If this page and your written estimate ever differ, your written estimate applies.';
+    $('next3').innerHTML = '<b class="n">3</b><strong>We come out and confirm it</strong><span>We confirm the final scope and price, then you read and sign the contract before anything is paid.</span>';
+  }
+  $('strip').innerHTML = (Q.sample ? '<div class="strip">Sample ' + WORD + ' · made-up price · nothing is sent</div>' : '') +
+    (expired ? '<div class="strip old">This ' + WORD + ' passed its date on ' + esc(Q.validUntil) + '. Ask us for a new one.</div>' : '');
+  if (expired) {
+    $('priceK').textContent = 'This price has passed its date';
+    each('[data-act=go]', function (b) { b.textContent = 'Ask for an updated ' + WORD; });
+  }
+
+  /* the example room in the pictures */
+  var room = Object.assign({ light: 'none' }, Q.room, { bath: Q.bath ? Q.room.bath : 'none' });
+  var STAGES = Q.steps.map(function (s) {
+    var o = Object.assign({}, s);
+    if (s.rough && !HAS_ELEC) o.name = o.title = 'Plumbing';
+    if (EST && s.label === 'Fit-off' && Q.estimate) o.text = Q.estimate.finish;
+    return o;
+  });
+  var NAMES = STAGES.map(function (s) { return s.name; });
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  each('.track', function (t) { t.innerHTML = NAMES.map(function () { return '<i></i>'; }).join(''); });
+  function caption(which, n) {
+    $(which + 'Name').textContent = NAMES[n];
+    $(which + 'Count').textContent = (n + 1) + ' / ' + NAMES.length;
+    [].forEach.call($(which + 'Track').children, function (i, k) { i.classList.toggle('on', k <= n); });
+  }
+  caption('hero', 0); caption('steps', 0);
+
+  /* ---------- the written stages ---------- */
+  var TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>';
+  var what = HAS_ELEC ? 'New pipes and electrical go in where they are needed, done by ' : 'New pipes go in where they are needed, done by ';
+  var who = Q.licensed ? (HAS_ELEC ? 'a licensed plumber and a licensed electrician.' : 'a licensed plumber.') : (HAS_ELEC ? 'the plumber and electrician we book. You chase no one.' : 'the plumber we book. You chase no one.');
+  $('stages').innerHTML = STAGES.map(function (s, i) {
+    var text = s.rough ? what + who : s.text;
+    return '<li><div class="no">' + (i ? '<b>' + i + '</b>' : '') + '<span class="label">' + s.label + '</span></div><h3>' + s.title + '</h3><p>' + text + '</p>' +
+      (s.cert ? '<div class="cert"><i></i><span>' + Q.cert + '</span></div>' : '') +
+      /* with their own document attached, that document says what is included, not the stage cards */
+      (!s.tick || expired || !priceOk || Q.doc ? '' : '<div class="inc">' + TICK + 'Included in your ' + PRICE + '</div>') + '</li>';
+  }).join('');
+
+  /* ---------- the 3D rooms ---------- */
+  var T3 = null, flat = false, hero = null, steps = null, studio = null, run = 0, shown = -1;
+  function make(id, o) {
+    try { return BC.room3d(T3, $(id), Object.assign({ tileLabel: Q.tileLabel, scope: scope }, o)); }
+    catch (e) { if (window.console) console.warn(e); return null; }
+  }
+  function lazy(id, margin, fn) {
+    if (!window.IntersectionObserver) return fn();
+    var done = false;
+    var io = new IntersectionObserver(function (en) {   /* several reports can arrive together: any "yes" counts */
+      if (!done && en.some(function (e) { return e.isIntersecting; })) { done = true; io.disconnect(); fn(); }
+    }, { rootMargin: margin + ' 0px' });
+    io.observe($(id));
+  }
+  function makeSteps() {
+    if (flat || steps || !T3) return;
+    steps = make('stepsPlate', { choose: room, stage: 0, labels: 'all', alt: 'An example bathroom shown at each stage of the work, as you scroll.' });
+    shown = -1; follow();
+  }
+  /* no 3D on this phone: show a room we finished instead, the words still tell the story */
+  function fallback() {
+    if (flat || hero) return;
+    flat = true;
+    each('.plate', function (p) { p.innerHTML = '<img class="photo" src="assets/img/black-timber-family-bathroom-renovation-after.webp" alt="A bathroom we finished">'; });
+    each('.c-plate .track, .c-plate .figcap, .stick .under, .tools', function (n) { n.hidden = true; });
+    $('play').hidden = true;
+    each('[data-jump=play]', function (n) { n.hidden = true; });
+    each('#stages li', function (li) { li.classList.add('on'); });
+    each('.c-plate .note', function (n) { n.textContent = 'A bathroom we finished, not your layout or finishes.'; });
+    each('#work .head p', function (n) { n.textContent = 'Here is how it happens, one stage at a time.'; });
+  }
+
+  /* the opening: the old room comes out and the new one goes up */
+  function build() {
+    if (!hero) return;
+    /* how long each of the 7 pictures rests, then how long it takes to change (23 Dec: owner asked 1.5x slower again) */
+    var token = ++run, holds = [2475, 1010, 1010, 1010, 1910, 1010], moves = [2700, 1350, 1350, 1350, 1350, 1350], played = 0, prev = null, last = -1;
+    hero.home();
+    if (reduced) { hero.stage(6); caption('hero', 6); makeSteps(); return; }
+    hero.stage(0); caption('hero', 0);
+    requestAnimationFrame(function step(now) {
+      if (token !== run) return;
+      if (prev !== null) played += Math.min(now - prev, 100);   /* a phone that stalls while loading never skips a picture */
+      prev = now;
+      var t = played, p = 0, i, n;
+      for (i = 0; i < holds.length; i++) {
+        if (t < holds[i]) break;
+        t -= holds[i];
+        if (t < moves[i]) { p += smooth(t / moves[i]); break; }
+        t -= moves[i]; p += 1;
+      }
+      hero.stage(p);
+      n = Math.round(p); if (n !== last) { last = n; caption('hero', n); }
+      if (p < 6) requestAnimationFrame(step);
+      else setTimeout(function () { if (token !== run) return; makeSteps(); setTimeout(function () { if (token === run) hero.sway(true); }, 400); }, 500);   /* build the next room while this one rests */
+    });
+  }
+  $('replay').addEventListener('click', build);
+
+  /* the written stages drive the picture beside them */
+  var items = [].slice.call(document.querySelectorAll('#stages li')), stick = document.querySelector('.stick');
+  function progress() {
+    var vr = stick.getBoundingClientRect(), wide = window.innerWidth >= 960;
+    var line = wide ? window.innerHeight * 0.5 : vr.bottom + (window.innerHeight - 70 - vr.bottom) / 2;
+    var c = items.map(function (li) { var r = li.getBoundingClientRect(); return r.top + r.height / 2; });
+    if (line <= c[0]) return 0;
+    for (var i = 0; i < c.length - 1; i++) if (line < c[i + 1]) {
+      var f = (line - c[i]) / (c[i + 1] - c[i]);
+      return i + smooth(Math.max(0, Math.min(1, (f - 0.2) / 0.6)));
+    }
+    return c.length - 1;
+  }
+  function follow() {
+    if (flat) return;
+    var p = progress(), n = Math.round(p);
+    if (steps) steps.stage(p);
+    if (n === shown) return;
+    shown = n;
+    items.forEach(function (li, i) { li.classList.toggle('on', i === n); });
+    caption('steps', n);
+  }
+
+  /* ---------- ideas only: nothing here touches the price or the rooms above ---------- */
+  var styles = Q.styles.filter(function (g) { return (g.id !== 'bath' || Q.bath) && (g.id !== 'toilet' || HAS_WC); });
+  var mine = Object.assign({}, room), touched = {}, tab = styles[0].id, isEvening = false, autoEvening = false;
+  var ICON = {
+    mirror: {
+      round: '<circle cx="24" cy="24" r="14"/><path d="M17 20a9 9 0 0 1 5-5"/>',
+      arch: '<path d="M13 40V19a11 11 0 0 1 22 0v21zM18 23a7 7 0 0 1 4-7"/>',
+      glow: '<rect x="14" y="10" width="20" height="28" rx="5"/><path d="M8 16h2M8 24h2M8 32h2M38 16h2M38 24h2M38 32h2M20 4v2M28 4v2M20 42v2M28 42v2"/>'
+    },
+    toilet: {
+      btw: '<path d="M6 42h36M9 14h9v16M18 24h20c0 8-6 11-11 11v7M9 14v28M18 30h9"/>',
+      inwall: '<path d="M10 6v36M6 42h36M10 24h28c0 8-6 11-11 11v7M10 12h4v7h-4"/>'
+    },
+    shower: {
+      walkin: '<path d="M8 6v36h32M34 6v36M34 6h6M14 8v4h8M15 17l-1 4M19 17v4M23 17l1 4"/>',
+      boxed: '<rect x="9" y="7" width="30" height="35"/><path d="M24 7v35M29 22v8"/>'
+    },
+    bath: {
+      plain: '<path d="M5 21h38M7 21c0 11 4 16 10 16h14c6 0 10-5 10-16M15 37v4M33 37v4M37 21V9c0-4-6-4-6 0"/>',
+      fluted: '<path d="M5 21h38M7 21c0 11 4 16 10 16h14c6 0 10-5 10-16M13 25v8M18 25v12M24 25v12M30 25v12M35 25v8M37 21V9c0-4-6-4-6 0"/>'
+    },
+    light: {
+      none: '<circle cx="24" cy="24" r="14"/><path d="M14 34L34 14"/>',
+      niche: '<rect x="9" y="12" width="30" height="24"/><path d="M13 16h22M18 20l-1 4M24 20v4M30 20l1 4M9 31h30"/>',
+      vanity: '<rect x="8" y="12" width="32" height="14"/><path d="M24 12v14M12 30h24M16 34l-2 4M24 34v5M32 34l2 4M6 43h36"/>',
+      both: '<rect x="13" y="6" width="22" height="13"/><path d="M17 10h14M19 13l-.5 2M24 13v2.5M29 13l.5 2"/><rect x="9" y="26" width="30" height="9"/><path d="M13 38h22M17 40l-1.5 3M24 40v4M31 40l1.5 3"/>'
+    }
+  };
+  function group(id) { return styles.filter(function (g) { return g.id === id; })[0]; }
+  function picture(g, o) {
+    if (g === 'tile' || g === 'vanity' || g === 'tap') return '<img alt="" src="' + BC.swatch(g, o) + '">';
+    if (g === 'layout') return BC.planSVG(o, Q.bath, HAS_WC);
+    return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">' + ICON[g][o] + '</svg>';
+  }
+  function tabs() {
+    if (autoEvening && tab !== 'light') setEvening(false);
+    $('tabs').innerHTML = styles.map(function (g) { return '<button type="button" role="tab" data-tab="' + g.id + '" aria-selected="' + (g.id === tab) + '">' + g.tab + '</button>'; }).join('');
+    var on = $('tabs').querySelector('[aria-selected=true]'), bar = $('tabs');
+    if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  }
+  function opts() {
+    var g = group(tab), box = $('opts');
+    box.className = 'opts n' + (g.options.length > 3 ? 4 : g.options.length);
+    box.innerHTML = g.options.map(function (o) {
+      return '<button type="button" class="opt" data-opt="' + o[0] + '" aria-pressed="' + (mine[tab] === o[0]) + '"><span class="pic">' + picture(tab, o[0]) + '</span><span class="t2">' + o[1] + '</span></button>';
+    }).join('');
+    var note = { layout: 'Moving the shower' + (HAS_WC ? ', toilet' : '') + ' or vanity changes the plumbing, so a different layout needs a new written ' + WORD + ' first.' }[tab];
+    $('tabnote').hidden = !note;
+    $('tabnote').textContent = note || '';
+  }
+  function flash() { var o = $('opts'); o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash'); }
+  function setEvening(on, auto) {
+    isEvening = on; autoEvening = on && !!auto;
+    $('evening').setAttribute('aria-pressed', on);
+    $('studioPlate').classList.toggle('dark', on);
+    if (studio) studio.evening(on);
+  }
+  function makeStudio() {
+    if (flat || studio) return;
+    studio = make('studioPlate', {
+      choose: mine, stage: 6, labels: 'one', finishOnly: true, alt: 'An example bathroom you can restyle. Ideas only.',
+      onPick: function (part) {
+        var g = { tile: 'tile', vanity: 'vanity', tap: 'tap', glass: 'shower', bath: 'bath', toilet: 'toilet', niche: 'light', mirror: 'mirror' }[part];
+        if (!g || !group(g)) return;
+        tab = g; tabs(); opts(); flash();
+      }
+    });
+    if (!studio) return;
+    if (isEvening) studio.evening(true);
+    if (window.IntersectionObserver && !reduced) {
+      var io = new IntersectionObserver(function (en) { if (en[en.length - 1].intersectionRatio > 0.6) { io.disconnect(); studio.sway(true); } }, { threshold: [0, 0.65] });
+      io.observe($('studioPlate'));
+    }
+  }
+  tabs(); opts();
+  $('evening').addEventListener('click', function () { setEvening(!isEvening); });
+  $('water').addEventListener('click', function () {
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on);
+    $('waterWord').textContent = on ? 'Stop shower' : 'Run shower';
+    if (studio) studio.shower(on);
+  });
+
+  /* ---------- sheets: written quote, "I'm keen", "ask us about this look" ---------- */
+  function sheet(label, inner) {
+    var v = document.createElement('div'), back = document.activeElement;
+    v.className = 'veil';
+    v.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-label="' + esc(label) + '"><button class="x" type="button" aria-label="Close">×</button>' + inner + '</div>';
+    document.body.appendChild(v);
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { v.classList.add('on'); }, 20);
+    var close = function () { v.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (back && back.focus) back.focus({ preventScroll: true }); };
+    var key = function (e) { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', key);
+    v.addEventListener('click', function (e) { if (e.target === v || e.target.closest('.x') || e.target.closest('.done')) close(); });
+    v.querySelector('.x').focus({ preventScroll: true });
+    return v;
+  }
+  function textSheet(title, lead, msg, after) {
+    var v = sheet(title, '<h2>' + esc(title) + '</h2><p>' + esc(lead) + '</p><p class="msg">' + esc(msg) + '</p><p class="note" style="margin-top:12px">' + esc(after) + '</p>' +
+      '<div class="acts"><button class="btn send" type="button">Write the text for me</button><a class="btn line" href="tel:' + Q.tel + '">Or call ' + Q.phone + '</a></div>');
+    v.querySelector('.send').addEventListener('click', function () {
+      if (Q.sample) { v.querySelector('.acts').innerHTML = '<p class="note">This is a sample, so nothing was sent. On a real quote their phone opens with this text ready to send.</p><button class="btn done" type="button">Close</button>'; return; }
+      location.href = 'sms:' + Q.tel + '?&body=' + encodeURIComponent(msg);
+    });
+  }
+  function keen() {
+    if (expired) return textSheet('Ask for an updated ' + WORD, 'This one has passed its date. Here is the text:', 'Hi Bella Casa, it\'s ' + Q.name + '. ' + CAP + ' ' + Q.ref + ' has passed its date. Could you send me an updated one?', 'Prices can change after the date on a ' + WORD + '.');
+    textSheet('Nice one, ' + Q.name, 'Here is the text it writes for you:', 'Hi Bella Casa, it\'s ' + Q.name + '. I\'ve been through ' + WORD + ' ' + Q.ref + ' (' + PRICE + ' inc. GST) and I\'m keen. ' + (EST ? 'When can you come out to confirm it?' : 'What\'s the next step?'), 'Nothing is agreed or paid until you have read and signed your contract.');
+  }
+  function ask(btn) {
+    var list = styles.filter(function (g) { return touched[g.id]; }).map(function (g) { return g.options.filter(function (o) { return o[0] === mine[g.id]; })[0][2]; }).filter(Boolean);
+    if (!list.length) { flash(); btn.textContent = 'Tap a style first'; setTimeout(function () { btn.textContent = 'Ask us about this look'; }, 1800); return; }
+    var words = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0];
+    textSheet('Like that look?', 'This only asks us about it. It does not change your ' + WORD + '.', 'Hi Bella Casa, it\'s ' + Q.name + ' (' + WORD + ' ' + Q.ref + '). On the ideas page I liked ' + words + '. I know it\'s only an idea and not part of my ' + WORD + '. Can we talk about it?', 'If you want it, we send you an updated written ' + WORD + ' first.');
+  }
+  $('ask').addEventListener('click', function () { ask(this); });
+  /* their own document, page by page, inside the page: tap to zoom, tap again to fit.
+     Either ready-made page pictures (doc.pages) or the PDF itself, drawn with pdf.js (doc.load) */
+  var HINT = '<p class="dochint">Tap a page to zoom in. Tap again to fit.</p>';
+  function viewer() {
+    var pages = Q.doc.pages, title = 'Your ' + WORD + ' ' + Q.ref;
+    var v = sheet(title, '<div class="dochead"><b>' + esc(title) + '</b></div><div class="docpages">' + (pages ?
+      pages.map(function (src, i) { return '<img src="' + esc(src) + '" alt="Page ' + (i + 1) + ' of ' + pages.length + '" width="1550" height="2192">'; }).join('') + HINT :
+      '<p class="dochint">Opening your ' + WORD + '…</p>') + '</div>');
+    v.classList.add('doc');
+    var x = v.querySelector('.x'), box = v.querySelector('.docpages');
+    v.querySelector('.dochead').appendChild(x); x.focus({ preventScroll: true });
+    box.addEventListener('click', function (e) {
+      var img = e.target.closest('img,canvas'); if (!img) return;
+      var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      box.classList.toggle('big');
+      var n = img.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += n.left + fx * n.width - (b.left + b.width / 2);
+      box.scrollTop += n.top + fy * n.height - (b.top + b.height / 2);
+    });
+    if (!pages) drawPdf(box);
+  }
+  var pdfBytes = null;
+  function drawPdf(box) {
+    var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+    pdfBytes = pdfBytes || Q.doc.load().then(function (b64) {
+      var bin = atob(b64), bytes = new Uint8Array(bin.length), i;
+      for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    });
+    Promise.all([pdfBytes, import(PDFJS + 'pdf.min.mjs')]).then(function (r) {
+      r[1].GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+      return r[1].getDocument({ data: r[0].slice() }).promise;   /* a copy: pdf.js takes the buffer */
+    }).then(function (pdf) {
+      box.innerHTML = '';
+      var chain = Promise.resolve(), n;
+      var draw = function (k) {
+        return pdf.getPage(k).then(function (page) {
+          var view = page.getViewport({ scale: 1550 / page.getViewport({ scale: 1 }).width }), c = document.createElement('canvas');
+          c.width = view.width; c.height = view.height; c.setAttribute('aria-label', 'Page ' + k + ' of ' + pdf.numPages);
+          box.appendChild(c);
+          return page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+        });
+      };
+      for (n = 1; n <= pdf.numPages; n++) chain = chain.then(draw.bind(null, n));
+      return chain.then(function () { box.insertAdjacentHTML('beforeend', HINT); });
+    }).catch(function (e) {
+      pdfBytes = null;
+      if (window.console) console.warn(e);
+      box.innerHTML = '<p class="dochint">We could not open it here. Call or text ' + Q.phone + ' and we will send it to you.</p>';
+    });
+  }
+  function openQuote() {
+    if (Q.doc && (Q.doc.load || (Q.doc.pages && Q.doc.pages.length))) return viewer();
+    if (Q.pdf) { window.open(Q.pdf, '_blank', 'noopener'); return; }
+    sheet('Your written quote', '<h2>Your written quote</h2><div class="paper"><img src="assets/img/logo.png" alt="Bella Casa Co."><div class="ph">Written quote ' + esc(Q.ref) + '</div><p>For ' + esc(Q.name) + ' · issued ' + esc(Q.issued) + '<br>Valid until ' + esc(Q.validUntil) + '</p>' +
+      '<div class="slot">Sample only. On a real quote, your own detailed PDF opens here.</div><i style="width:92%"></i><i style="width:78%"></i><i style="width:86%"></i><i style="width:64%"></i><i style="width:81%"></i>' +
+      '<div class="tot"><span>Total inc. GST</span><b>' + PRICE + '</b></div></div><div class="acts"><button class="btn done" type="button">Close</button></div>');
+  }
+
+  /* ---------- past jobs and questions ---------- */
+  function job(i) {
+    var p = Q.projects[i];
+    $('jobAfter').src = 'assets/img/' + p.id + '-after.webp'; $('jobAfter').alt = p.name + ' bathroom after renovation';
+    $('jobBefore').src = 'assets/img/' + p.id + '-before.webp'; $('jobBefore').alt = 'The same bathroom before';
+    $('jobName').textContent = p.name; $('jobLine').textContent = p.line;
+    $('slide').value = 50; $('slide').setAttribute('aria-label', 'Drag to compare before and after: ' + p.name); $('frame').style.setProperty('--x', '50%');
+    each('#thumbs button', function (b, k) { b.setAttribute('aria-pressed', k === i); });
+  }
+  $('thumbs').innerHTML = Q.projects.map(function (p, i) { return '<button type="button" data-job="' + i + '" aria-label="Show ' + esc(p.name) + '"><img alt="" loading="lazy" src="assets/img/' + p.id + '-after.webp"></button>'; }).join('');
+  job(0);
+  $('slide').addEventListener('input', function () { $('frame').style.setProperty('--x', this.value + '%'); });
+  $('faq').innerHTML = (EST && Q.estimate ? Q.estimate.faq : Q.faq).map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('');
+  $('said').innerHTML = (Q.reviews || []).map(function (r) { return '<figure><blockquote>' + r.text.split('\n').map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</blockquote><figcaption>' + esc(r.name) + '</figcaption></figure>'; }).join('');
+  $('saidBlock').hidden = !(Q.reviews || []).length;
+
+  /* ---------- clicks ---------- */
+  /* some phone viewers ignore a smooth scroll: if nothing has moved, go there the plain ways instead */
+  function jump(id) {
+    var el = $(id), y = window.pageYOffset, t = el.getBoundingClientRect().top;
+    el.scrollIntoView({ behavior: behave, block: 'start' });
+    setTimeout(function () {
+      if (window.pageYOffset !== y || el.getBoundingClientRect().top !== t) return;
+      el.scrollIntoView(true);
+      try { location.hash = id; } catch (e) {}
+    }, 450);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act],[data-jump],[data-tab],[data-opt],[data-job]'); if (!b) return;
+    if (b.dataset.act === 'pdf') openQuote();
+    else if (b.dataset.act === 'go') keen();
+    else if (b.dataset.jump) jump(b.dataset.jump);
+    else if (b.dataset.job) job(+b.dataset.job);
+    else if (b.dataset.tab) { tab = b.dataset.tab; tabs(); opts(); }
+    else if (b.dataset.opt) {
+      mine[tab] = b.dataset.opt; touched[tab] = true; opts();
+      if (studio) { var c = {}; c[tab] = mine[tab]; studio.choose(c, true); }
+      if (tab === 'light' && mine.light !== 'none' && !isEvening) setEvening(true, true);   /* evening, so the light shows */
+      if (tab === 'mirror' && mine.mirror === 'glow' && !isEvening) setEvening(true, true);
+    }
+  });
+
+  /* ---------- scrolling: the stages, and the price bar (never beside the ideas area) ---------- */
+  var bar = $('bar'), pending = false;
+  function onScreen(id) { var r = $(id).getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  function onScroll() {
+    pending = false;
+    follow();
+    bar.classList.toggle('show', $('heroBtn').getBoundingClientRect().bottom < 0 && !onScreen('play') && !onScreen('ends'));
+  }
+  function queue() { if (!pending) { pending = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  onScroll();
+
+  /* ---------- start the 3D when it has loaded ---------- */
+  function start() {
+    if (T3 || flat) return;
+    T3 = window.BC3;
+    hero = make('heroPlate', { choose: room, stage: reduced ? 6 : 0, labels: 'one', alt: 'An example bathroom being renovated, stage by stage.', onReady: function () { setTimeout(build, 60); } });
+    if (!hero) return fallback();
+    lazy('stepsPlate', '150px', makeSteps);
+    lazy('studioPlate', '500px', makeStudio);
+  }
+  window.addEventListener('bc-three', start);
+  if (window.BC3) start();
+  setTimeout(function () { if (!T3) fallback(); }, 9000);
+});
+</script>
+<script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+  window.BC3 = THREE;
+  window.dispatchEvent(new Event('bc-three'));
+</script>
+</body>
+</html>

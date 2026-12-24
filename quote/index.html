@@ -233,6 +233,7 @@ h3{font-size:24px;line-height:1.16;font-weight:400}
 .bar .pr b{display:block;font:400 23px/1.15 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .bar .pr span{font:400 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
 .bar .btn{width:auto;min-height:44px;padding:0 13px;font-size:11px}
+.bar.noprice .btn{flex:1}
 
 /* pop-up sheets */
 .veil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;background:rgba(22,15,9,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
@@ -457,7 +458,7 @@ html.gated{overflow:hidden}
         <button type="button" class="btn line" data-act="go">I'm keen</button>
         <a class="link" href="tel:+61451671500">Or call 0451 671 500</a>
       </div>
-      <p class="note">Nothing is signed or paid on this page. If this page and your written <bc-w data-word>quote</bc-w> ever differ, your written <bc-w data-word>quote</bc-w> applies. <span id="trackNote">We can see when this <bc-w data-word>quote</bc-w> is opened and for how long, so we know when to follow up. </span><a href="https://bellacasaco.com.au/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+      <p class="note">Nothing is signed or paid on this page. If this page and your written <bc-w data-word>quote</bc-w> ever differ, your written <bc-w data-word>quote</bc-w> <bc-w id="applies">applies</bc-w>. <span id="trackNote">We can see when this page is opened and for how long, so we know when to follow up. </span><a href="https://bellacasaco.com.au/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </section>
   </div>
 </main>
@@ -501,12 +502,15 @@ BC.boot(function () {
 
   /* their document is a fixed quote, or an estimate that we still confirm in person: the words follow it */
   var EST = !!(Q.doc && Q.doc.kind === 'estimate');
-  var WORD = EST ? 'estimate' : 'quote', CAP = EST ? 'Estimate' : 'Quote';
+  /* several documents under one link (a number range in the sheet), and no price typed = no price anywhere on the page */
+  var MANY = /\d\s*(?:[-–—,&\/]|and)\s*#?\s*\d/.test(String(Q.ref)), NOPRICE = !priceOk;
+  var ONE = EST ? 'estimate' : 'quote';
+  var WORD = ONE + (MANY ? 's' : ''), CAP = WORD.charAt(0).toUpperCase() + WORD.slice(1);
   var scope = Q.scope || {}, HAS_WC = scope.toilet !== false, HAS_ELEC = scope.electrical !== false;
 
   each('[data-price]', function (n) { n.textContent = PRICE; });
   each('[data-name]', function (n) { n.textContent = Q.name; });
-  each('[data-ref]', function (n) { n.textContent = Q.ref; });
+  each('[data-ref]', function (n) { n.textContent = NOPRICE ? '' : Q.ref; });
   each('[data-valid]', function (n) { n.textContent = Q.validUntil; });
   each('[data-issued]', function (n) { n.textContent = Q.issued; });
   each('[data-word]', function (n) { n.textContent = WORD; });
@@ -518,7 +522,21 @@ BC.boot(function () {
     $('priceK').textContent = 'Your estimate';
     $('bandH').textContent = 'Every stage. One estimate.';
     $('rule').textContent = 'Your written estimate lists what is in this price. We come out to confirm the final scope and price. If this page and your written estimate ever differ, your written estimate applies.';
-    $('next3').innerHTML = '<b class="n">3</b><strong>We come out and confirm it</strong><span>We confirm the final scope and price, then you read and sign the contract before anything is paid.</span>';
+    $('next3').innerHTML = '<b class="n">3</b><strong>We come out and confirm' + (MANY ? '' : ' it') + '</strong><span>We confirm the final scope and price, then you read and sign the contract before anything is paid.</span>';
+  }
+  if (NOPRICE) {
+    each('.ledger, #band, .bar .pr', function (n) { n.style.display = 'none'; });
+    $('bar').classList.add('noprice');
+    document.querySelector('.c-head p').textContent = 'Your written ' + WORD + ' and the build.';
+    document.querySelector('.play .only span').textContent = 'Nothing you tap here is part of your ' + WORD + '.';
+  }
+  if (MANY) {
+    $('applies').textContent = 'apply';
+    document.querySelector('.next li span').textContent = 'Everything in each price is listed there.';
+  }
+  if (scope.bathrooms) {
+    document.querySelector('.c-head h1').firstChild.textContent = 'New bathrooms for ';
+    document.querySelector('#work h2').textContent = 'How your bathrooms are built';
   }
   $('strip').innerHTML = (Q.sample ? '<div class="strip">Sample ' + WORD + ' · made-up price · nothing is sent</div>' : '') +
     (expired ? '<div class="strip old">This ' + WORD + ' passed its date on ' + esc(Q.validUntil) + '. Ask us for a new one.</div>' : '');
@@ -532,7 +550,7 @@ BC.boot(function () {
   var STAGES = Q.steps.map(function (s) {
     var o = Object.assign({}, s);
     if (s.rough && !HAS_ELEC) o.name = o.title = 'Plumbing';
-    if (EST && s.label === 'Fit-off' && Q.estimate) o.text = Q.estimate.finish;
+    if (EST && s.label === 'Fit-off' && Q.estimate) o.text = (MANY && Q.estimate.finishMany) || Q.estimate.finish;
     return o;
   });
   var NAMES = STAGES.map(function (s) { return s.name; });
@@ -641,6 +659,9 @@ BC.boot(function () {
 
   /* ---------- ideas only: nothing here touches the price or the rooms above ---------- */
   var styles = Q.styles.filter(function (g) { return (g.id !== 'bath' || Q.bath) && (g.id !== 'toilet' || HAS_WC); });
+  if (!Q.bath) styles = styles.map(function (g) {   /* layout names must not talk about a bath they will not have */
+    return g.id !== 'layout' ? g : { id: g.id, tab: g.tab, options: g.options.map(function (o) { return o[3] ? [o[0], o[3], o[4]] : o; }) };
+  });
   var mine = Object.assign({}, room), touched = {}, tab = styles[0].id, isEvening = false, autoEvening = false;
   var ICON = {
     mirror: {
@@ -685,7 +706,7 @@ BC.boot(function () {
     box.innerHTML = g.options.map(function (o) {
       return '<button type="button" class="opt" data-opt="' + o[0] + '" aria-pressed="' + (mine[tab] === o[0]) + '"><span class="pic">' + picture(tab, o[0]) + '</span><span class="t2">' + o[1] + '</span></button>';
     }).join('');
-    var note = { layout: 'Moving the shower' + (HAS_WC ? ', toilet' : '') + ' or vanity changes the plumbing, so a different layout needs a new written ' + WORD + ' first.' }[tab];
+    var note = { layout: 'Moving the shower' + (HAS_WC ? ', toilet' : '') + ' or vanity changes the plumbing, so a different layout needs a new written ' + ONE + ' first.' }[tab];
     $('tabnote').hidden = !note;
     $('tabnote').textContent = note || '';
   }
@@ -746,21 +767,22 @@ BC.boot(function () {
     });
   }
   function keen() {
-    if (expired) return textSheet('Ask for an updated ' + WORD, 'This one has passed its date. Here is the text:', 'Hi Bella Casa, it\'s ' + Q.name + '. ' + CAP + ' ' + Q.ref + ' has passed its date. Could you send me an updated one?', 'Prices can change after the date on a ' + WORD + '.');
-    textSheet('Nice one, ' + Q.name, 'Here is the text it writes for you:', 'Hi Bella Casa, it\'s ' + Q.name + '. I\'ve been through ' + WORD + ' ' + Q.ref + ' (' + PRICE + ' inc. GST) and I\'m keen. ' + (EST ? 'When can you come out to confirm it?' : 'What\'s the next step?'), 'Nothing is agreed or paid until you have read and signed your contract.');
+    if (expired) return textSheet('Ask for an updated ' + ONE, 'This one has passed its date. Here is the text:', 'Hi Bella Casa, it\'s ' + Q.name + '. ' + (MANY ? 'My ' + WORD + ' have passed their date.' : CAP + ' ' + Q.ref + ' has passed its date.') + ' Could you send me an updated one?', 'Prices can change after the date on a ' + ONE + '.');
+    var been = NOPRICE ? 'my ' + WORD : WORD + ' ' + Q.ref + ' (' + PRICE + ' inc. GST)';
+    textSheet('Nice one, ' + Q.name, 'Here is the text it writes for you:', 'Hi Bella Casa, it\'s ' + Q.name + '. I\'ve been through ' + been + ' and I\'m keen. ' + (EST ? 'When can you come out to confirm' + (MANY ? '' : ' it') + '?' : 'What\'s the next step?'), 'Nothing is agreed or paid until you have read and signed your contract.');
   }
   function ask(btn) {
     var list = styles.filter(function (g) { return touched[g.id]; }).map(function (g) { return g.options.filter(function (o) { return o[0] === mine[g.id]; })[0][2]; }).filter(Boolean);
     if (!list.length) { flash(); btn.textContent = 'Tap a style first'; setTimeout(function () { btn.textContent = 'Ask us about this look'; }, 1800); return; }
     var words = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0];
-    textSheet('Like that look?', 'This only asks us about it. It does not change your ' + WORD + '.', 'Hi Bella Casa, it\'s ' + Q.name + ' (' + WORD + ' ' + Q.ref + '). On the ideas page I liked ' + words + '. I know it\'s only an idea and not part of my ' + WORD + '. Can we talk about it?', 'If you want it, we send you an updated written ' + WORD + ' first.');
+    textSheet('Like that look?', 'This only asks us about it. It does not change your ' + WORD + '.', 'Hi Bella Casa, it\'s ' + Q.name + (NOPRICE ? ', about my ' + WORD : ' (' + WORD + ' ' + Q.ref + ')') + '. On the ideas page I liked ' + words + '. I know it\'s only an idea and not part of my ' + WORD + '. Can we talk about it?', 'If you want it, we send you an updated written ' + ONE + ' first.');
   }
   $('ask').addEventListener('click', function () { ask(this); });
   /* their own document, page by page, inside the page: tap to zoom, tap again to fit.
      Either ready-made page pictures (doc.pages) or the PDF itself, drawn with pdf.js (doc.load) */
   var HINT = '<p class="dochint">Tap a page to zoom in. Tap again to fit.</p>';
   function viewer() {
-    var pages = Q.doc.pages, title = 'Your ' + WORD + ' ' + Q.ref;
+    var pages = Q.doc.pages, title = 'Your ' + WORD + (NOPRICE ? '' : ' ' + Q.ref);
     var v = sheet(title, '<div class="dochead"><b>' + esc(title) + '</b></div><div class="docpages">' + (pages ?
       pages.map(function (src, i) { return '<img src="' + esc(src) + '" alt="Page ' + (i + 1) + ' of ' + pages.length + '" width="1550" height="2192">'; }).join('') + HINT :
       '<p class="dochint">Opening your ' + WORD + '…</p>') + '</div>');
@@ -791,9 +813,11 @@ BC.boot(function () {
     }).then(function (pdf) {
       box.innerHTML = '';
       var chain = Promise.resolve(), n;
+      /* a long document (several quotes) is drawn a little smaller, or a phone runs out of picture memory */
+      var wide = Math.min(1550, Math.floor(Math.sqrt(30e6 / (pdf.numPages * 1.42))));
       var draw = function (k) {
         return pdf.getPage(k).then(function (page) {
-          var view = page.getViewport({ scale: 1550 / page.getViewport({ scale: 1 }).width }), c = document.createElement('canvas');
+          var view = page.getViewport({ scale: wide / page.getViewport({ scale: 1 }).width }), c = document.createElement('canvas');
           c.width = view.width; c.height = view.height; c.setAttribute('aria-label', 'Page ' + k + ' of ' + pdf.numPages);
           box.appendChild(c);
           return page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
@@ -827,7 +851,7 @@ BC.boot(function () {
   $('thumbs').innerHTML = Q.projects.map(function (p, i) { return '<button type="button" data-job="' + i + '" aria-label="Show ' + esc(p.name) + '"><img alt="" loading="lazy" src="assets/img/' + p.id + '-after.webp"></button>'; }).join('');
   job(0);
   $('slide').addEventListener('input', function () { $('frame').style.setProperty('--x', this.value + '%'); });
-  $('faq').innerHTML = (EST && Q.estimate ? Q.estimate.faq : Q.faq).map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('');
+  $('faq').innerHTML = (EST && Q.estimate ? (MANY && Q.estimate.faqMany) || Q.estimate.faq : Q.faq).map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('');
   $('said').innerHTML = (Q.reviews || []).map(function (r) { return '<figure><blockquote>' + r.text.split('\n').map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</blockquote><figcaption>' + esc(r.name) + '</figcaption></figure>'; }).join('');
   $('saidBlock').hidden = !(Q.reviews || []).length;
 

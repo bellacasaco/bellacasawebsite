@@ -49,9 +49,9 @@
         });
       };
     }
-    /* scope column, e.g. "no toilet, no electrical, walls 1.2" */
+    /* scope column, e.g. "no toilet, no electrical, walls 1.2, bathrooms" ("bathrooms" = the job has more than one) */
     var s = String(d.scope || '').toLowerCase(), m = /walls\s*([\d.]+)/.exec(s);
-    q.scope = { toilet: !/no\s*toilet/.test(s), electrical: !/no\s*electric/.test(s), tileWalls: m ? +m[1] : 0 };
+    q.scope = { toilet: !/no\s*toilet/.test(s), electrical: !/no\s*electric/.test(s), tileWalls: m ? +m[1] : 0, bathrooms: /\bbathrooms\b/.test(s) };
   }
 
   /* ---------- counting: an open after 3 seconds on screen, then time while they are actually looking ---------- */

@@ -33,8 +33,10 @@ BC.q = {
   /* "have a play": ideas only, no prices. Each option: [id, button label, how it reads in a text message]
      Only list things we can actually supply. */
   styles: [
+    /* 4th and 5th words are used instead when their room has no bath */
     { id: 'layout', tab: 'Layout', options: [
-      ['a', 'Bath at the front', 'a layout with the bath at the front'], ['b', 'Bath on the side', 'a layout with the bath along the side wall'],
+      ['a', 'Bath at the front', 'a layout with the bath at the front', 'Vanity on the side', 'a layout with the vanity on the side wall'],
+      ['b', 'Bath on the side', 'a layout with the bath along the side wall', 'Toilet on the side', 'a layout with the toilet on the side wall'],
       ['c', 'Shower on the left', 'a layout with the shower on the left'] ] },
     { id: 'tile', tab: 'Tiles', options: [
       ['stone', 'Light stone', 'light stone tiles'], ['cream', 'Warm cream', 'warm cream tiles'],
@@ -86,6 +88,14 @@ BC.q = {
       ['I tried some styles. Are they included?', 'Only what is listed in your written estimate is in this price. The layouts and styles you can tap on this page are just ideas, and trying one does not add it.'],
       ['How long am I without the bathroom?', 'Your written estimate gives the expected time for your job. Plan which bathroom everyone will use.'],
       ['When do I pay?', 'Nothing here. The payment stages are listed in your written estimate, and you read and sign your contract before anything is paid.']
+    ],
+    /* the same, when their link holds several estimates (a number range in the sheet) */
+    finishMany: 'Every fitting in the estimate you choose, fitted, sealed and checked.',
+    faqMany: [
+      ['Can the price change?', 'It can. Your estimates are based on our conversation and your photos, so they may change once we have seen the rooms. If you are happy to go ahead, we come out to confirm the final scope and price before you sign anything. Damage found behind walls or floors is not included: once we can see it, we give you a cost for the repair.'],
+      ['I tried some styles. Are they included?', 'Only what is listed in your written estimates is in their prices. The layouts and styles you can tap on this page are just ideas, and trying one does not add it.'],
+      ['How long will it take?', 'Each written estimate gives the expected time. Plan which toilet and shower everyone will use while the work is on.'],
+      ['When do I pay?', 'Nothing here. The payment stages are listed in each written estimate, and you read and sign your contract before anything is paid.']
     ]
   },
 

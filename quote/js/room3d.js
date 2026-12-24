@@ -156,6 +156,19 @@
     g.strokeStyle = 'rgba(62,68,58,.45)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 509, 1021);
     return c;
   }
+  /* the lining that was already there, after the tiles come off it: paper face, patches of combed glue */
+  function paintOldBoard() {
+    var c = pad(512, 1024), g = c.getContext('2d'), r = rnd(23), i, x, y, w, h, k;
+    g.fillStyle = '#d6cfc0'; g.fillRect(0, 0, 512, 1024);
+    for (i = 0; i < 8000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,.1)' : 'rgba(96,84,64,.09)'; g.fillRect(r() * 512, r() * 1024, 2 + r() * 2, 2 + r() * 2); }
+    g.strokeStyle = 'rgba(120,108,86,.17)'; g.lineWidth = 3; g.lineCap = 'round';
+    for (i = 0; i < 13; i++) {
+      x = r() * 420; y = r() * 940; w = 70 + r() * 110; h = 40 + r() * 70;
+      for (k = 4; k < h; k += 10) { g.beginPath(); g.moveTo(x + r() * 26, y + k); g.quadraticCurveTo(x + w / 2, y + k + (r() - 0.5) * 9, x + w - r() * 26, y + k + (r() - 0.5) * 4); g.stroke(); }
+    }
+    g.strokeStyle = 'rgba(90,80,62,.4)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 509, 1021);
+    return c;
+  }
   function paintSoft() {
     var c = pad(256, 256), g = c.getContext('2d');
     g.shadowColor = '#000'; g.shadowBlur = 46; g.shadowOffsetX = 1000; g.fillStyle = '#000'; g.fillRect(-1000 + 52, 52, 152, 152);
@@ -427,7 +440,7 @@
 
     /* ---- the scene, in layers ---- */
     var root = group(scene);
-    var G = { shell: group(root), old: group(root), rough: group(root), prep: group(root), memb: group(root), tiles: group(root), fix: group(root), dims: group(root), ghost: group(root) };
+    var G = { shell: group(root), work: group(root), old: group(root), rough: group(root), prep: group(root), memb: group(root), tiles: group(root), fix: group(root), dims: group(root), ghost: group(root) };
     G.ghost.visible = false;
     var items = [], fitems = [], grouts = [];
     function middle(o) { var b = new THREE.Box3().setFromObject(o), c = new V3(); if (b.isEmpty()) return o.position.clone(); return b.getCenter(c); }
@@ -440,6 +453,27 @@
     function anim(o, a, b, kind, x) { return reg(items, o, a, b, kind, x); }
     function fanim(o, a, b, kind, x) { return reg(fitems, o, a, b, kind, x); }
 
+    /* The room on the job is layout a. Only its shower wall is opened to the frame (the niche is built in
+       there); the other walls keep their lining. Niche: 43 x 31 cm in the tile at x 2.4 to 3.0 */
+    var NX0 = 2.7 - 0.215, NX1 = 2.7 + 0.215, NY0 = 1.5 - 0.155, NY1 = 1.5 + 0.155, nicheCut = null;
+    /* a flat wall face from the floor to y1 with the niche left open */
+    function holed(x0, x1, y1, mat, z, parent) {
+      var s = new THREE.Shape(), h = new THREE.Path(), i;
+      s.moveTo(x0, 0); s.lineTo(x1, 0); s.lineTo(x1, y1); s.lineTo(x0, y1); s.closePath();
+      h.moveTo(NX0, NY0); h.lineTo(NX0, NY1); h.lineTo(NX1, NY1); h.lineTo(NX1, NY0); h.closePath(); s.holes.push(h);
+      var geo = new THREE.ShapeGeometry(s), p = geo.attributes.position, uv = geo.attributes.uv;
+      for (i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - x0) / (x1 - x0), p.getY(i) / H);
+      var m = mesh(geo, mat, parent, false); m.position.z = z; return m;
+    }
+    /* the inside of the niche (back, shelf, head, two sides), for whichever layer is going on */
+    function reveals(parent, mat, inset, front, back) {
+      var w = NX1 - NX0 - 2 * inset, h = NY1 - NY0 - 2 * inset, d = front - back, z = (front + back) / 2, cx = (NX0 + NX1) / 2, cy = (NY0 + NY1) / 2;
+      function face(a, b, x, y, zz, rx, ry) { var m = mesh(new THREE.PlaneGeometry(a, b), mat, parent, false); m.position.set(x, y, zz); m.rotation.set(rx, ry, 0); }
+      face(w, h, cx, cy, back, 0, 0);
+      face(w, d, cx, NY0 + inset, z, -Math.PI / 2, 0); face(w, d, cx, NY1 - inset, z, Math.PI / 2, 0);
+      face(d, h, NX0 + inset, cy, z, 0, Math.PI / 2); face(d, h, NX1 - inset, cy, z, 0, -Math.PI / 2);
+    }
+
     function buildShell() {
       var g = G.shell;
       var base = box(g, M.plinth, W + T + 0.12, 0.2, D + T + 0.12, (W - T) / 2 + 0.01, -0.135, (D - T) / 2 + 0.01);
@@ -447,7 +481,11 @@
       box(g, M.slab, W, 0.02, D, W / 2, -0.024, D / 2);
       var sd = T - 0.03, zs = -T + 0.012 + sd / 2;
       box(g, M.skin, W + T, H, 0.012, (W - T) / 2, H / 2, -T + 0.006);
-      [0.02, 0.45, 0.9, 1.35, 1.8, 2.25, 2.72, W - 0.02].forEach(function (x) { box(g, M.stud, 0.038, H, sd, x, H / 2, zs); });
+      [0.02, 0.45, 0.9, 1.35, 1.8, 2.25, W - 0.02].forEach(function (x) { box(g, M.stud, 0.038, H, sd, x, H / 2, zs); });
+      /* the stud that runs through the niche, in three lengths: the middle one is cut out when the niche is framed */
+      box(g, M.stud, 0.038, NY0 - 0.038, sd, 2.72, (NY0 - 0.038) / 2, zs);
+      box(g, M.stud, 0.038, H - NY1 - 0.038, sd, 2.72, (H + NY1 + 0.038) / 2, zs);
+      nicheCut = box(g, M.stud, 0.038, NY1 - NY0 + 0.076, sd, 2.72, (NY0 + NY1) / 2, zs);
       [0.02, 1.2, H - 0.02].forEach(function (y) { box(g, M.stud, W, 0.038, sd, W / 2, y, zs); });
       box(g, M.skin, 0.012, H, D, -T + 0.006, H / 2, D / 2);
       [0.02, 0.45, 1.15, 1.62, 2.12, D - 0.02].forEach(function (z) { box(g, M.stud, sd, H, 0.038, zs, H / 2, z); });
@@ -509,6 +547,19 @@
           .forEach(function (b) { band(b, 0.014, 0.6, -0.007, z + 0.3, 2); });
       });
       for (i = 0; i < 20; i++) fall(piece(g, tF, 0.6, 0.012, 0.6, (i % 5) * 0.6 + 0.3, -0.006, Math.floor(i / 5) * 0.6 + 0.3, 0, 2, 1.2, 1.2));
+
+      /* behind the tiles is the lining. Outside the shower it stays */
+      var oldBoard = std({ map: tex('oldBoard', paintOldBoard), roughness: 0.92 });
+      function lining(w, d, x, z) { return box(G.work, oldBoard, w, H, d, x, H / 2, z); }
+      lining(1.198, 0.01, 0.6, -0.012); lining(0.598, 0.01, 1.5, -0.012);
+      lining(0.01, 1.198, -0.012, 0.6); lining(0.01, 1.198, -0.012, 1.8);
+      /* in the shower it comes off, back to the old frame */
+      anim(lining(0.598, 0.01, 2.1, -0.012), 0.64, 0.84, 'fall', [0.5, 0.55]);
+      anim(lining(0.598, 0.01, 2.7, -0.012), 0.72, 0.92, 'fall', [0.65, -0.55]);
+      /* and the niche is framed into that open wall: a noggin under it and over it, a piece each side */
+      var pine = std({ color: 0xe2bd85, roughness: 0.62 }), sd = T - 0.03, zs = -T + 0.012 + sd / 2, cx = (NX0 + NX1) / 2, cy = (NY0 + NY1) / 2;
+      [[0.692, 0.038, 2.615, NY0 - 0.019, 0.84], [0.038, NY1 - NY0, NX0 - 0.019, cy, 0.87], [0.038, NY1 - NY0, NX1 + 0.019, cy, 0.89], [0.692, 0.038, 2.615, NY1 + 0.019, 0.91]]
+        .forEach(function (n) { anim(box(G.work, pine, n[0], n[1], sd, n[2], n[3], zs), n[4], n[4] + 0.09, 'place', new V3(0, 0, 1)); });
 
       /* the old kind of tap: a cross handle with a red or blue dot */
       function handle(parent, x, y, z, face, dot) {
@@ -632,19 +683,21 @@
       if (!HAS_ELEC) return;
       run([[-0.03, H, 0.62], [-0.03, 1.62, 0.62], [-0.03, 1.55, 0.9]], 0.008, M.cable, 1.3, 1.75);
       run([[-0.03, H, 1.98], [-0.03, 1.18, 1.98]], 0.008, M.cable, 1.35, 1.8);
-      run([[2.92, H, -0.03], [2.92, 1.74, -0.03], [2.74, 1.68, -0.03]], 0.008, M.cable, 1.45, 1.85);
+      run([[2.92, H, -0.03], [2.92, 1.8, -0.03], [2.74, 1.735, -0.03]], 0.008, M.cable, 1.45, 1.85);
       run([[-0.03, 1.62, 0.62], [-0.03, 0.42, 0.62], [-0.01, 0.42, 0.9]], 0.008, M.cable, 1.5, 1.95);
-      [[-0.012, 1.55, 0.9, 1], [-0.012, 1.12, 1.98, 1], [2.72, 1.68, -0.012, 0]].forEach(function (b) {
+      [[-0.012, 1.55, 0.9, 1], [-0.012, 1.12, 1.98, 1], [2.72, 1.735, -0.012, 0]].forEach(function (b) {
         var m = box(g, M.white, b[3] ? 0.022 : 0.085, 0.085, b[3] ? 0.085 : 0.022, b[0], b[1], b[2]); anim(m, 1.75, 1.9, 'place', new V3(0, 1, 0));
       });
     }
 
-    /* ---- stage 3: new linings, screed, and the falls (shower only) ---- */
+    /* ---- stage 3: new board where it was opened, screed, and the falls (shower only) ---- */
     function buildPrep() {
       var g = G.prep, board = std({ map: tex('board', paintBoard), roughness: 0.85 });
-      function sheet(w, h, d, x, y, z, o) { var m = box(g, board, w, h, d, x, y, z); anim(m, 2.0 + o * 0.1, 2.34 + o * 0.1, 'slide'); }
-      sheet(1.196, H, 0.01, 0.6, H / 2, -0.012, 0); sheet(1.196, H, 0.01, 1.8, H / 2, -0.012, 1); sheet(0.596, H, 0.01, 2.7, H / 2, -0.012, 2);
-      sheet(0.01, H, 1.196, -0.012, H / 2, 0.6, 1); sheet(0.01, H, 1.196, -0.012, H / 2, 1.8, 2);
+      /* new wet-area board on the opened shower wall, cut around the niche and lined inside it */
+      var nb = group(g);
+      holed(1.802, W - 0.002, H, board, -0.007, nb);
+      reveals(nb, board, 0.001, -0.007, -0.086);
+      anim(nb, 2.0, 2.4, 'slide');
       var sc = box(g, M.screed, W, 0.006, D, W / 2, -0.011, D / 2); anim(sc, 2.15, 2.5, 'rise');
       var falls = group(g);
       function arrow(x, z, len) {
@@ -670,7 +723,11 @@
       var tapeW = phys({ color: 0x0a69c4, roughness: 0.4, clearcoat: 0.5, clippingPlanes: [wallClip] });
       var fl = mesh(new THREE.PlaneGeometry(W, D), blueF, g, false); fl.rotation.x = -Math.PI / 2; fl.position.set(W / 2, -0.0072, D / 2);
       function wall(w, h, x, y, z, ry) { var m = mesh(new THREE.PlaneGeometry(w, h), blueW, g, false); m.position.set(x, y, z); m.rotation.y = ry; }
-      wall(1.2, 2.1, 2.4, 1.05, -0.0065, 0);              /* shower wall, floor to above head height */
+      holed(1.8, W, 2.1, blueW, -0.0065, g);              /* shower wall, floor to above head height, round the niche */
+      reveals(g, blueW, 0.0018, -0.0065, -0.0852);        /* and right inside it, with tape round the opening */
+      var ncx = (NX0 + NX1) / 2, ncy = (NY0 + NY1) / 2;
+      box(g, tapeW, NX1 - NX0 + 0.08, 0.04, 0.001, ncx, NY1 + 0.02, -0.0058); box(g, tapeW, NX1 - NX0 + 0.08, 0.04, 0.001, ncx, NY0 - 0.02, -0.0058);
+      box(g, tapeW, 0.04, NY1 - NY0, 0.001, NX0 - 0.02, ncy, -0.0058); box(g, tapeW, 0.04, NY1 - NY0, 0.001, NX1 + 0.02, ncy, -0.0058);
       wall(1.8, 0.16, 0.9, 0.08, -0.0065, 0);             /* and a band round the rest of the walls */
       wall(D, 0.16, -0.0065, 0.08, D / 2, Math.PI / 2);
       box(g, tapeF, W, 0.001, 0.09, W / 2, -0.0067, 0.045); box(g, tapeF, 0.09, 0.001, D, 0.045, -0.0067, D / 2);
@@ -1062,14 +1119,15 @@
       var n = LAYOUTS[S.choose.layout] ? LAYOUTS[S.choose.layout].note : LAYOUTS.a.note;
       var tile = [n.col * 0.6 + 0.3, 0.01, n.row * 0.6 + 0.3];   /* the floor tile that is drawn round */
       var list = [
-        [1, [0.0, 1.75, 1.62], 'Stripped back to the frame', 62, -26, true],
+        [1, [2.2, 1.95, -0.04], 'Shower wall opened, niche built in', -58, -44, true],
+        [1, [0.0, 1.6, 1.62], 'Tiles off, good walls stay', 60, -22],
         [2, [2.34, 1.55, -0.02], opts.labels === 'all' || !HAS_ELEC ? 'New plumbing where needed' : 'New pipes and wiring where needed', -46, -34, true],
-        [2, [-0.03, 2.0, 0.62], HAS_ELEC ? 'New electrical where needed' : '', 58, -20],
+        [2, [-0.012, 1.56, 0.9], HAS_ELEC ? 'New electrical where needed' : '', 58, -30],
         [2, [1.48, 0.06, 1.5], 'New drainage where needed', 56, 34],
         [3, [2.4, 0.0, 0.62], 'Shower floor falls to the drain', -40, 62, true],
-        [3, [0.6, 1.9, -0.006], 'New wall linings where needed', 6, -34],
+        [3, [2.15, 2.0, -0.006], 'New wet-area board where needed', -52, -36],
         [4, [1.2, 0.0, 1.35], 'Waterproof membrane', -10, 52, true],
-        [4, [2.55, 1.75, -0.004], 'Up the shower walls', -30, -36],
+        [4, [2.62, 1.66, -0.004], 'Up the walls and into the niche', -46, -40],
         [5, tile, opts.tileLabel, 6, 58, true],
         [6, tile, opts.tileLabel, 6, 58, true]
       ];
@@ -1134,6 +1192,7 @@
       var t = S.t, i;
       G.old.visible = t < 1; G.rough.visible = t > 1 && t < 2.52; G.prep.visible = t > 1.98 && t < 4.96;
       G.memb.visible = t > 3.02 && t < 4.96; G.tiles.visible = t > 4; G.fix.visible = t > 4.9; G.dims.visible = t >= 4.9;
+      if (nicheCut) nicheCut.visible = t < 0.9;
       for (i = 0; i < items.length; i++) apply(items[i], t);
       for (i = 0; i < fitems.length; i++) apply(fitems[i], t);
       var m = clamp((t - 3.05) / 0.85, 0, 1), f = ease(m / 0.45), w = ease((m - 0.42) / 0.58);

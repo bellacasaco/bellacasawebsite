@@ -64,7 +64,7 @@ BC.q = {
      name = on the picture, label + title + text = the card. tick = "inside your price". */
   steps: [
     { name: 'The old room', label: 'Before', title: 'Where it starts', text: 'An example of a tired old bathroom. Scroll and watch it become a new one.' },
-    { name: 'Demolition', label: 'Strip out', title: 'The old room comes out', tick: true, text: 'Your home is protected on the way through. If something unexpected turns up, we stop, show you and agree it with you before going on.' },
+    { name: 'Demolition', label: 'Strip out', title: 'The old room comes out', tick: true, text: 'Your home is protected on the way through. The shower wall is opened up and the niche is built in. If something unexpected turns up, we stop, show you and agree it with you before going on.' },
     { name: 'Pipes and electrical', label: 'Rough-in', title: 'Pipes and electrical', tick: true, rough: true },
     { name: 'Walls and floor', label: 'Preparation', title: 'Walls and floor, made right', tick: true, text: 'New wall linings where needed, and the shower floor shaped to fall to the drain.' },
     { name: 'Waterproofing', label: 'The part you never see', title: 'Waterproofing', tick: true, cert: true, text: 'Once the room is finished you never see it again, and it matters most. Applied to Australian Standards and left to cure before any tile goes on.' },

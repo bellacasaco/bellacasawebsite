@@ -1,6 +1,6 @@
-# Bella Casa Co enquiry delivery — staging only
+# Bella Casa Co enquiry delivery
 
-**Do not merge this draft until the deployed endpoint is configured and the integration checks below pass.** The empty ENDPOINT in assets/js/lead-delivery.js intentionally fails closed.
+**Deployment status (1 January 2027):** The approved Apps Script web app is deployed, its URL configured in the website script, and live cross-origin saved-receipt, email, SMS and duplicate-retry checks passed. The production forms still require post-deployment smoke testing. Keep the spreadsheet restricted and never publish its ID in the repository.
 
 ## Why this change
 
@@ -31,3 +31,10 @@ The same five-step website quiz sends validated details and optional photos to a
 
 Run node tools/enquiry-backend/tests/unit.cjs with Node 18+ (mocked client and Apps Script services).
 These tests cover saved receipt versus HTTP failure, unchanged retry IDs, duplicate conversion suppression, labelled QA exclusion, server persistence before email, fixed alert destination, formula injection, email failure and rejected invalid input. A live browser integration test was not performed in the staging environment because a Chromium executable was unavailable. The production deployment, cross-origin response, notification delivery, and third-party alert workflow remain outstanding.
+
+## Live integration check (1 January 2027)
+
+- Public web app returned its health response. A labelled test submitted using an unlinked, noindex temporary page on the actual custom domain returned HTTP 200 and matching saved receipt; retry returned duplicate:true. The temporary route was removed from main after the checks.
+- The private spreadsheet contained the saved enquiry. The email appeared in the business inbox and the owner confirmed receipt of both email and SMS. Existing Bella Casa lead texts automation was updated to recognize the new fixed-sender and marked email while retaining legacy FormSubmit matching, deduplication, and existing Mobile Message integration.
+- Google Ads Form is an existing primary GA4 generate_lead conversion with count One. Test leads intentionally do not count as advertising conversions; a real ad-attributed conversion will still need monitoring after release.
+- No live customer or secret data is included in source. Photo attachment behavior and the production form journey still need live smoke testing; photos are attachments, not spreadsheet backup files.

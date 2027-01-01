@@ -175,6 +175,7 @@ fbq('track','PageView');
     var q = new URLSearchParams(location.search), a = {}, n = 0;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = q.get(k); if (v) { a[k] = v.slice(0, 100); n++; } });
     if (q.get('fbclid')) { a.meta_click = 'yes'; n++; }
+    ['gclid','gbraid','wbraid'].forEach(function (k) { var v = q.get(k); if (v && /^[A-Za-z0-9_-]{1,512}$/.test(v)) { a[k] = v; n++; } });
     if (n) sessionStorage.setItem('bc_attr', JSON.stringify(a));
   } catch (e) {}
   document.addEventListener('click', function (e) {
@@ -317,7 +318,7 @@ fbq('track','PageView');
   </div>
 
   <form id="quiz-form" method="POST" enctype="multipart/form-data">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="lead_grade" value="" disabled>
 
     <div class="quiz-step" data-quiz-step="1">
@@ -418,6 +419,9 @@ fbq('track','PageView');
     <input type="hidden" name="utm_medium" value="" disabled>
     <input type="hidden" name="meta_click" value="" disabled>
     <input type="hidden" name="referrer" value="" disabled>
+    <input type="hidden" name="gclid" value="" disabled>
+    <input type="hidden" name="gbraid" value="" disabled>
+    <input type="hidden" name="wbraid" value="" disabled>
     <input type="hidden" name="submitted_at" value="" disabled>
   </form>
 
@@ -549,7 +553,7 @@ fbq('track','PageView');
   </div>
 </footer>
 
-<script src="/assets/js/lead-delivery.js"></script>
+<script src="/assets/js/lead-delivery.js?v=quality-2"></script>
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
@@ -760,8 +764,7 @@ fbq('track','PageView');
     });
 
     // contact details
-    var AU = /^0?[2-478]\d{8}$/, EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    function digits() { var d = el('q-phone').value.replace(/\D/g, ''); if (d.indexOf('61') === 0 && d.length === 11) d = '0' + d.slice(2); return d; }
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     function field(id, ok, msg) {
       var i = el('q-' + id), p = el(id + '-error');
       if (msg) p.textContent = msg;
@@ -769,7 +772,7 @@ fbq('track','PageView');
       return ok;
     }
     function vName() { return field('name', el('q-name').value.trim() !== ''); }
-    function vPhone() { var d = digits(); return field('phone', d !== '' && AU.test(d), d === '' ? 'Please enter your phone number.' : 'Enter a valid Australian phone number.'); }
+    function vPhone() { var d = el('q-phone').value.trim(); return field('phone', !!window.BellaCasaLead.normalisePhone(d), d === '' ? 'Please enter your phone number.' : 'Enter an Australian mobile (04…) or landline (with area code), or +61.'); }
     function vEmail() { var v = el('q-email').value.trim(); return field('email', v === '' || EMAIL.test(v), 'Enter a valid email address, or leave it blank.'); }   // email is optional (14 Dec 2026)
     [['name', vName], ['phone', vPhone], ['email', vEmail]].forEach(function (p) {
       var i = el('q-' + p[0]), e = el(p[0] + '-error');
@@ -810,6 +813,7 @@ fbq('track','PageView');
       setHidden('utm_medium', at.utm_medium);
       setHidden('meta_click', at.meta_click);
       setHidden('referrer', host);
+      ['gclid','gbraid','wbraid'].forEach(function(k) { setHidden(k, at[k]); });
       setHidden('submitted_at', when);
       window.BellaCasaLead.send(form, btn, g);
     });
@@ -819,4 +823,5 @@ fbq('track','PageView');
 
 </body>
 </html>
+
 

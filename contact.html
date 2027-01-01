@@ -316,11 +316,7 @@ fbq('track','PageView');
     </div>
   </div>
 
-  <form id="quiz-form" action="https://formsubmit.co/info@bellacasaco.com.au" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_subject" value="New consultation request from Bella Casa Co. website">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://bellacasaco.com.au/thank-you.html">
+  <form id="quiz-form" method="POST" enctype="multipart/form-data">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="lead_grade" value="" disabled>
 
@@ -407,7 +403,10 @@ fbq('track','PageView');
         </div>
       </div>
 
-      <button type="submit" id="quiz-submit-btn" class="focus-ring mt-4 w-full bg-ink text-cream px-8 py-4 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Get my free price range</button>
+      <noscript><p>Please call or text <a href="tel:+61451671500">0451 671 500</a> to enquire; this form needs JavaScript.</p></noscript>
+      <p id="quiz-delivery-error" tabindex="-1" role="alert" class="hidden mt-4 text-sm text-red-600"></p>
+      <p id="quiz-delivery-success" tabindex="-1" role="status" class="hidden mt-4 text-sm"></p>
+      <button type="submit" disabled id="quiz-submit-btn" class="focus-ring mt-4 w-full bg-ink text-cream px-8 py-4 text-sm tracking-wide hover:bg-gold hover:text-ink transition-colors duration-300">Get my free price range</button>
       <p class="mt-3 text-xs text-ink/50 leading-relaxed">By sending this you agree we may call, text or email you about your enquiry. <a href="/privacy.html" class="underline underline-offset-2 hover:text-golddeep transition-colors">Privacy Policy</a>.</p>
     </div>
 
@@ -550,6 +549,7 @@ fbq('track','PageView');
   </div>
 </footer>
 
+<script src="/assets/js/lead-delivery.js"></script>
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
@@ -632,6 +632,8 @@ fbq('track','PageView');
     var SUBURBS = ["Abbotsford","Aintree","Albert Park","Albion","Altona","Altona North","Armadale","Ascot Vale","Ashburton","Aspendale","Balwyn","Balwyn North","Bayswater","Bayswater North","Bentleigh","Bentleigh East","Blackburn","Boronia","Box Hill","Braybrook","Brighton","Broadmeadows","Brunswick","Brunswick East","Brunswick West","Bundoora","Burwood","Camberwell","Campbellfield","Canterbury","Carlton","Carlton North","Carnegie","Caroline Springs","Carrum","Caulfield","Chadstone","Chelsea","Cheltenham","Clarinda","Clayton","Coburg","Collingwood","Craigieburn","Cremorne","Croydon","Dandenong","Deer Park","Diamond Creek","Docklands","Doncaster","Doreen","East Melbourne","Edithvale","Elsternwick","Elwood","Eltham","Epping","Fawkner","Ferntree Gully","Fitzroy","Fitzroy North","Flemington","Footscray","Forest Hill","Frankston","Glen Iris","Glen Waverley","Glenroy","Greensborough","Hampton","Hawthorn","Heidelberg","Hoppers Crossing","Hughesdale","Ivanhoe","Kensington","Kew","Kilsyth","Kingsville","Knoxfield","Lalor","Laverton","Lilydale","Macleod","Maidstone","Malvern","Malvern East","McKinnon","Melbourne","Melton","Mentone","Mernda","Middle Park","Mill Park","Mitcham","Montrose","Moorabbin","Mooroolbark","Mordialloc","Mount Waverley","Mulgrave","Murrumbeena","Newport","Noble Park","North Melbourne","Northcote","Nunawading","Oakleigh","Ormond","Parkdale","Parkville","Pascoe Vale","Point Cook","Port Melbourne","Prahran","Preston","Reservoir","Richmond","Ringwood","Rosanna","Roxburgh Park","Rowville","Sandringham","Scoresby","Seaford","Seddon","South Melbourne","South Morang","South Yarra","Southbank","Spotswood","Springvale","St Albans","St Kilda","Sunshine","Sunshine West","Surrey Hills","Tarneit","Templestowe","Thomastown","Thornbury","Toorak","Truganina","Vermont","Watsonia","Werribee","West Footscray","Wheelers Hill","Whittlesea","Williams Landing","Williamstown","Windsor","Wollert","Wonga Park","Wyndham Vale","Yarraville"];
     var LIMIT = 8 * 1024 * 1024;
     var btnText = btn.textContent;
+    if (!window.BellaCasaLead) return;
+    btn.disabled = false;
     var cur = 0, kbd = false, started = false, reached = false;
 
     root.classList.add('quiz-js');
@@ -746,7 +748,7 @@ fbq('track','PageView');
     });
     suburb.addEventListener('blur', function () { setTimeout(hideBox, 150); });
 
-    // photos: FormSubmit only accepts about 10 MB in total, so large selections are cleared with a clear message (the photos can be texted after sending)
+    // Photos are optional. Keep the total below the backend attachment limit.
     photos.addEventListener('change', function () {
       var total = 0, i;
       for (i = 0; i < photos.files.length; i++) total += photos.files[i].size;
@@ -791,19 +793,15 @@ fbq('track','PageView');
     }
 
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
       if (cur < last) { e.preventDefault(); next(); return; }
       var a = vName(), b = vPhone(), c = vEmail();
       if (!(a && b && c)) { e.preventDefault(); (!a ? el('q-name') : !b ? el('q-phone') : el('q-email')).focus(); return; }
       for (var i = 0; i < last; i++) { if (!validStep(i)) { e.preventDefault(); show(i, true); return; } }
       var g = grade();
-      var nm = el('q-name').value.trim().replace(/\s+/g, ' '), parts = nm.split(' ');
-      var first = cap(parts[0]), initial = parts.length > 1 ? cap(parts[parts.length - 1]).charAt(0) : '';
-      var sub = cap(suburb.value.trim().replace(/\s+/g, ' '));
-      var subject = (g + ' lead - ' + first + (initial ? ' ' + initial : '') + ' - ' + sub + ' - ' + shortOf('renovating') + ' - ' + shortOf('start_when')).slice(0, 150);
       var at = {}; try { at = JSON.parse(sessionStorage.getItem('bc_attr') || '{}') || {}; } catch (x) {}
       var host = ''; try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (x) {}
       var when = ''; try { when = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Melbourne' }); } catch (x) { when = new Date().toISOString(); }
-      setHidden('_subject', subject, true);
       setHidden('lead_grade', g);
       setHidden('source_page', location.pathname);
       setHidden('campaign', at.utm_campaign);
@@ -813,12 +811,7 @@ fbq('track','PageView');
       setHidden('meta_click', at.meta_click);
       setHidden('referrer', host);
       setHidden('submitted_at', when);
-      var lead = JSON.stringify({ g: g, n: first, t: Date.now() });
-      try { sessionStorage.setItem('bc_lead', lead); sessionStorage.removeItem('bc_lead_fired'); } catch (x) {}
-      try { localStorage.setItem('bc_lead', lead); } catch (x) {}
-      ev('quiz_submit', { lead_grade: g });
-      var em = el('q-email'); if (em.value.trim() === '') em.disabled = true;   // a blank optional email is not sent at all
-      btn.disabled = true; btn.textContent = 'Sending...';
+      window.BellaCasaLead.send(form, btn, g);
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) { btn.disabled = false; btn.textContent = btnText; el('q-email').disabled = false; } });
   })();
@@ -826,3 +819,4 @@ fbq('track','PageView');
 
 </body>
 </html>
+

@@ -65,7 +65,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-NZR957Q6NK');
-  gtag('event', 'generate_lead', { event_category: 'contact_form', event_label: 'consultation_request' });
 </script>
 <script>
   document.addEventListener('click', function (e) {
@@ -136,8 +135,9 @@ fbq('track','PageView');
   <div class="max-w-2xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
     <div class="text-center">
       <span class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brass text-brass text-2xl mb-6">&#10003;</span>
-      <h1 class="font-serif font-light text-4xl sm:text-5xl leading-tight mb-4"><span id="ty-hello">Thanks, that's</span> <span class="italic text-brass">in.</span></h1>
-      <p class="text-lg leading-relaxed text-parchment/70 max-w-md mx-auto">We've got your details. Here's what happens next.</p>
+      <h1 class="font-serif font-light text-4xl sm:text-5xl leading-tight mb-4"><span id="ty-hello">Thanks, that's</span> <span id="ty-final-word" class="italic text-brass">in.</span></h1>
+      <p id="ty-confirmation" class="text-lg leading-relaxed text-parchment/70 max-w-md mx-auto">We've got your details. Here's what happens next.</p>
+      <a href="/contact.html" id="ty-contact-link" class="hidden inline-block mt-5 underline">Return to enquiry form</a>
     </div>
 
     <ol class="mt-12 space-y-8">
@@ -248,20 +248,48 @@ fbq('track','PageView');
 
 <script>
   (function () {
-    var d = null;
-    try { var raw = sessionStorage.getItem('bc_lead') || localStorage.getItem('bc_lead'); if (raw) d = JSON.parse(raw); } catch (e) {}
-    if (d && d.t && Date.now() - d.t > 1800000) d = null;
-    var g = d && d.g ? d.g : '';
-    if (d && d.n) { var h = document.getElementById('ty-hello'); if (h) h.textContent = 'Thanks ' + d.n + ", that's"; }
-    if (g === 'LATER') { var c = document.getElementById('ty-call'); if (c) c.textContent = "We'll be in touch by phone or email, usually within a day or two. There's no rush."; }
-    var fired = false;
-    try { fired = sessionStorage.getItem('bc_lead_fired') === '1'; } catch (e) {}
-    if (!fired) {
-      try { sessionStorage.setItem('bc_lead_fired', '1'); } catch (e) {}
-      try { if (typeof fbq === 'function') { if (g === 'LATER') fbq('trackCustom', 'LaterLead'); else fbq('track', 'Lead'); } } catch (e) {}
+    var receipt = new URLSearchParams(location.search).get('receipt') || '';
+    var confirmed = null, previouslyReceived = false;
+    try {
+      var raw = sessionStorage.getItem('bc_lead_confirmed');
+      if (raw) confirmed = JSON.parse(raw);
+      previouslyReceived = !!receipt && sessionStorage.getItem('bc_lead_received') === receipt;
+    } catch (_) {}
+    var valid = !!receipt && confirmed && confirmed.receipt === receipt &&
+      confirmed.t && Date.now() - confirmed.t < 1800000 && Date.now() >= confirmed.t;
+    if (valid) {
+      // Consume the one-time confirmation first: reloads cannot generate extra leads.
+      try {
+        sessionStorage.removeItem('bc_lead_confirmed');
+        sessionStorage.setItem('bc_lead_received',receipt);
+      } catch (_) { return; }
+      if (!confirmed.qa) {
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event','quiz_submit',{lead_grade:confirmed.grade});
+            gtag('event','generate_lead',{event_category:'contact_form',event_label:'consultation_request',lead_grade:confirmed.grade});
+          }
+        } catch (_) {}
+        try {
+          if (typeof fbq === 'function') {
+            if (confirmed.grade === 'LATER') fbq('trackCustom','LaterLead');
+            else fbq('track','Lead');
+          }
+        } catch (_) {}
+      }
+      if (confirmed.grade === 'LATER') {
+        document.getElementById('ty-call').textContent = "We'll be in touch by phone or email, usually within a day or two. There's no rush.";
+      }
+    } else if (!previouslyReceived) {
+      document.getElementById('ty-hello').textContent = 'Have you sent your';
+      document.getElementById('ty-final-word').textContent = 'enquiry?';
+      document.getElementById('ty-confirmation').textContent = "We can't verify a submission from this page. If you haven't already submitted an enquiry, please return to the contact form or call 0451 671 500.";
+      document.getElementById('ty-contact-link').classList.remove('hidden');
     }
-    try { sessionStorage.removeItem('bc_lead'); localStorage.removeItem('bc_lead'); } catch (e) {}
-  })();</script>
+    try { sessionStorage.removeItem('bc_lead'); localStorage.removeItem('bc_lead'); } catch (_) {}
+  })();
+</script>
 
 </body>
 </html>
+

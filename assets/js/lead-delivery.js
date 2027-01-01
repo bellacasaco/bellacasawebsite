@@ -1,7 +1,7 @@
 /* Shared enquiry delivery. Set to the deployed, tested backend URL before release. */
 (function () {
   'use strict';
-  var ENDPOINT = ''; // Never deploy until a real HTTPS Apps Script /exec URL is configured.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHlMyOZ-VYqrKfTLJPQ3oFMXJoQ8mN402wNOaZAb2W0Db3QDgyAaoUoFFiYDx6hqfc/exec'; // Bella Casa Co enquiry delivery.
   var active = false, lastFingerprint = '', lastReceipt = '';
   var MAX_PHOTOS = 8 * 1024 * 1024;
   var FIELDS = ['renovating','owns_home','suburb','start_when','name','phone','email','best_time_to_call','lead_grade','source_page','campaign','ad','utm_source','utm_medium','meta_click','referrer','_honey'];
